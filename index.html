@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guia BR</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0f1715;
+      --surface: #16201d;
+      --surface-2: #1c2824;
+      --surface-elevated: #21302b;
+      --border: rgba(241, 245, 243, 0.09);
+      --border-strong: rgba(241, 245, 243, 0.16);
+
+      --accent: #52b788;
+      --accent-soft: rgba(82, 183, 136, 0.13);
+      --accent-border: rgba(82, 183, 136, 0.34);
+      --warm: #e9c46a;
+      --warm-soft: rgba(233, 196, 106, 0.12);
+
+      --ink: #f1f5f3;
+      --ink-secondary: #c5d1cc;
+      --muted: #8ea098;
+      --muted-dim: #62736c;
+
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Luckiest Guy', sans-serif;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --container-max: 1140px;
+      --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-soft: 0 14px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 65% 45% at 15% 0%, rgba(82, 183, 136, 0.08), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 88% 12%, rgba(233, 196, 106, 0.045), transparent 65%);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(82, 183, 136, 0.35);
+      transition: var(--transition);
+    }
+
+    a:hover {
+      border-bottom-color: var(--accent);
+      color: #74c69d;
+    }
+
+    button, select, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 21, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: none;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--accent-border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(82, 183, 136, 0.14);
+    }
+
+    .brand-title {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .uf-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 5px 12px 5px 14px;
+      transition: var(--transition);
+      width: min-content;
+    }
+
+    .uf-picker:hover {
+      border-color: var(--accent-border);
+      background: var(--surface-2);
+    }
+
+    .uf-picker-label {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .uf-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .uf-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 4px 20px 4px 4px;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238ea098' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 2px center;
+    }
+
+    .uf-select option {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    /* Dual Tab Switcher */
+    .tab-switcher {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 999px;
+      color: var(--muted);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0b1612;
+      box-shadow: 0 4px 12px rgba(82, 183, 136, 0.25);
+    }
+
+    .hero {
+      padding: 48px 0 36px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 400;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--ink-secondary);
+      max-width: 52ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+    }
+
+    .info-pill strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .illustration-stage {
+      position: relative;
+      background: linear-gradient(160deg, var(--surface) 0%, #121b18 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      min-height: 290px;
+    }
+
+    .illustration-stage::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(82, 183, 136, 0.14), transparent 70%);
+      top: -40px;
+      right: -30px;
+      pointer-events: none;
+    }
+
+    .illustration-stage svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(6px); }
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.022); }
+    }
+
+    @keyframes waveArm {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-9deg); }
+    }
+
+    @keyframes blinkEyes {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    @keyframes cardPulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+
+    .anim-float { animation: floatSlow 5.2s ease-in-out infinite; }
+    .anim-float-delay { animation: floatReverse 6s ease-in-out infinite; }
+    .anim-breathe { transform-origin: center bottom; animation: breathe 4.4s ease-in-out infinite; }
+    .anim-wave { transform-origin: 112px 158px; animation: waveArm 3.8s ease-in-out infinite; }
+    .anim-blink { transform-origin: center; }
+    .anim-sway { transform-origin: bottom center; animation: gentleSway 6.5s ease-in-out infinite; }
+    .anim-pulse { animation: cardPulse 3.6s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-float, .anim-float-delay, .anim-breathe,
+      .anim-wave, .anim-blink, .anim-sway, .anim-pulse {
+        animation: none;
+      }
+    }
+
+    .state-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 22px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .state-banner-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .state-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .state-banner-text h3 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .state-banner-text p {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .state-community-svg {
+      width: 118px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .uf-flash {
+      animation: ufHighlight 0.85s ease;
+    }
+
+    @keyframes ufHighlight {
+      0% { background-color: rgba(82, 183, 136, 0.24); border-radius: 4px; color: #b7e4c7; }
+      100% { background-color: transparent; color: inherit; }
+    }
+
+    .controls-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 12px 42px 12px 44px;
+      font-size: 0.88rem;
+      color: var(--ink);
+      transition: var(--transition);
+    }
+
+    .search-input::placeholder {
+      color: var(--muted-dim);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface-2);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 999px;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      background: var(--surface-elevated);
+      color: var(--ink);
+    }
+
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 20px;
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .progress-meta strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #40916c, #74c69d);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .main-content {
+      padding-bottom: 72px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeUp 0.28s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .section-count {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .student-strip {
+      background: linear-gradient(135deg, var(--surface) 0%, #192622 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .student-strip h3 {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .student-strip p {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      max-width: 54ch;
+    }
+
+    .student-svg-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .student-svg-wrap svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      transition: var(--transition);
+    }
+
+    .guide-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .guide-card.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .guide-card.hidden {
+      display: none !important;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+    }
+
+    .badge {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      white-space: nowrap;
+    }
+
+    .badge.warm {
+      color: var(--warm);
+      background: var(--warm-soft);
+      border-color: rgba(233, 196, 106, 0.3);
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .sub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 14px;
+    }
+
+    .sub-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sub-box h4 {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sub-box h4 span {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .sub-box p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .sub-box strong, .step-list strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .step-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .step-list li {
+      position: relative;
+      padding-left: 16px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .step-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.85;
+    }
+
+    .callout {
+      background: var(--warm-soft);
+      border: 1px solid rgba(233, 196, 106, 0.25);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      color: #f3dfad;
+    }
+
+    .checklist {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: auto;
+    }
+
+    .checklist-title {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-dim);
+      margin-bottom: 2px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(15, 23, 21, 0.5);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      user-select: none;
+    }
+
+    .check-item:hover {
+      background: var(--bg);
+      border-color: var(--border);
+    }
+
+    .check-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 17px;
+      height: 17px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 5px;
+      background: var(--surface);
+      margin-top: 2px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .check-item input[type="checkbox"]::after {
+      content: "";
+      width: 8px;
+      height: 5px;
+      border-left: 2px solid #0b1612;
+      border-bottom: 2px solid #0b1612;
+      transform: rotate(-45deg) scale(0);
+      transition: transform 0.16s ease;
+      margin-top: -1px;
+    }
+
+    .check-item input[type="checkbox"]:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .check-item input[type="checkbox"]:checked::after {
+      transform: rotate(-45deg) scale(1);
+    }
+
+    .check-item.done {
+      color: var(--muted-dim);
+      text-decoration: line-through;
+      background: rgba(82, 183, 136, 0.08);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: #0c1311;
+      padding: 28px 0 36px;
+      display: grid;
+      place-items: center;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      transition: var(--transition);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .btn-ghost.danger:hover {
+      border-color: #e07a5f;
+      color: #f4a28c;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--accent-border);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-soft);
+      transform: translateY(14px);
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 200;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 12, 11, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      place-items: center;
+      z-index: 300;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .modal-box h3 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .modal-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .student-strip {
+        grid-template-columns: 1fr;
+      }
+      .illustration-stage {
+        min-height: 240px;
+      }
+      .controls-bar {
+        grid-template-columns: 1fr;
+      }
+      .progress-card {
+        min-width: 0;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1rem;
+      }
+      .header-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .uf-picker {
+        justify-content: space-between;
+      }
+      .tab-switcher {
+        width: 100%;
+      }
+      .tab-btn {
+        flex: 1;
+        text-align: center;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .state-community-svg {
+        display: none;
+      }
+    }
+  </style>
+<style>.br-cena{display:block;width:100%;height:auto;max-height:180px;border-radius:12px;margin-bottom:14px}.br{animation:k-br 1.2s ease-in-out infinite alternate}@keyframes k-br{to{transform:translateY(-2px)}}.wv{animation:k-wv 0.6s ease-in-out infinite alternate}@keyframes k-wv{to{opacity:.35}}.pl{animation:k-pl 2s ease-in-out infinite alternate}@keyframes k-pl{to{opacity:.7}}.dr{animation:k-dr 5s ease-in-out infinite alternate}@keyframes k-dr{to{transform:translateX(22px)}}.bk{animation:k-bk 0.7s ease-in-out infinite alternate}@keyframes k-bk{to{opacity:.2}}.bus{animation:k-bus 3s ease-in-out infinite alternate}@keyframes k-bus{to{transform:translateX(34px)}}.sw{animation:k-sw 2s ease-in-out infinite alternate}@keyframes k-sw{to{transform:translate(4px,-3px)}}.fl{animation:k-fl 1s ease-in-out infinite alternate}@keyframes k-fl{to{transform:skewY(3deg)}}.gt{animation:k-gt 2.5s ease-in-out infinite alternate}@keyframes k-gt{to{transform:translateX(-14px)}}.run{animation:k-run 2.8s ease-in-out infinite alternate}@keyframes k-run{to{transform:translateX(90px)}}.cap{animation:k-cap 1.3s ease-in-out infinite alternate}@keyframes k-cap{to{transform:translateY(16px)}}.bs{animation:k-bs 5s ease-in-out infinite alternate}@keyframes k-bs{to{transform:translate(56px,-42px)}}.sp{animation:giro .5s linear infinite}.tk{transform-origin:270px 30px;animation:giro 6s linear infinite}@keyframes giro{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.br-cena *,.hero svg *{animation:none!important}}</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" aria-label="Guia do Brasileiro & Estudante">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#52b788" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">Guia do Brasileiro &amp; Estudante</span>
+          <span class="brand-sub">Manual prático de cidadania</span>
+        </div>
+      </a>
+
+      <div class="header-controls">
+        <div class="uf-picker" title="Selecione seu estado para atualizar órgãos e vestibulares">
+          <span class="uf-picker-label">
+            <span aria-hidden="true"></span>
+            Estado:
+          </span>
+          <label for="uf-select" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Selecionar estado (UF)</label>
+          <select id="uf-select" class="uf-select" aria-label="Selecionar estado brasileiro (UF)">
+          </select>
+        </div>
+
+        <nav class="tab-switcher" role="tablist" aria-label="Alternar guias">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="brasileiro" id="tab-btn-br">
+            Guia do Brasileiro
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="estudante" id="tab-btn-est">
+            Guia do Estudante
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="topo">
+    <div class="container hero-grid">
+      <div>
+        <h1 class="hero-title">
+          Tudo o que ninguém te explicou sobre <em>viver e estudar</em> no Brasil.
+        </h1>
+        <p class="hero-desc">
+          Um guia direto e acolhedor para regularizar seus documentos, ativar sua conta Gov.br Ouro, entender o voto, benefícios sociais, direitos trabalhistas (CLT), planos de saúde, finanças na vida real, ENEM, vestibulares e concursos públicos.
+        </p>
+        <div class="hero-pills">
+          <div class="info-pill">Estado ativo: <strong id="hero-uf-name">Rio de Janeiro (RJ)</strong></div>
+          <div class="info-pill">Progresso: <strong>Salvo no navegador</strong></div>
+          <div class="info-pill">Cobertura: <strong>27 UFs</strong></div>
+        </div>
+      </div>
+
+      <div class="illustration-stage" aria-hidden="true">
+        <svg viewBox="0 0 360 280" role="img" aria-label="Brasileiros no calçadão do Rio, com o Pão de Açúcar ao fundo"><clipPath id="hc"><rect width="360" height="280" rx="28"/></clipPath><g clip-path="url(#hc)"><rect x="0" y="0" width="360" height="280" rx="0" fill="#8ecae6" class=""/><circle cx="285" cy="65" r="28" fill="#ffd23f" class="pl"/><g class="dr"><circle cx="40" cy="24" r="9" fill="#fff" class=""/><circle cx="52" cy="21" r="12" fill="#fff" class=""/><circle cx="65" cy="25" r="8" fill="#fff" class=""/></g><path d="M40 190Q100 140 150 190Z" fill="#40916c" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M120 190Q140 70 180 80Q215 90 225 190Z" fill="#2d6a4f" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M59 165L170 80" fill="none" stroke="#333" stroke-width="1" stroke-linecap="round" class=""/><g class="bs"><rect x="84" y="140" width="18" height="11" rx="3" fill="#d62828" class=""/></g><rect x="0" y="185" width="360" height="40" rx="0" fill="#0077b6" class=""/><path d="M0 196q15 -7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0" fill="none" stroke="#caf0f8" stroke-width="2" stroke-linecap="round" class="dr"/><rect x="0" y="222" width="360" height="58" rx="0" fill="#f1f1f1" class=""/><path d="M-10 238q22 -14 45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0" fill="none" stroke="#222" stroke-width="7" stroke-linecap="round" class=""/><path d="M-10 265q22 -14 45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0t45 0" fill="none" stroke="#222" stroke-width="7" stroke-linecap="round" class=""/><g transform="translate(90 262) scale(1.6)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#ffdf00" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#8d5524" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -28L18 -40" fill="none" stroke="#8d5524" stroke-width="4" stroke-linecap="round" class="wv"/><circle cx="0" cy="-39" r="8" fill="#8d5524" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g><g transform="translate(180 265) scale(1.5)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#009c3b" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#e0ac69" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -27L19 -22" fill="none" stroke="#e0ac69" stroke-width="4" stroke-linecap="round" class=""/><circle cx="0" cy="-39" r="8" fill="#e0ac69" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g><g transform="translate(265 262) scale(1.55)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#e63946" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#5c3a21" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -28L18 -40" fill="none" stroke="#5c3a21" stroke-width="4" stroke-linecap="round" class="wv"/><circle cx="0" cy="-39" r="8" fill="#5c3a21" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g></g></svg>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-content container">
+    <div class="state-banner" id="state-banner">
+      <div class="state-banner-info">
+        <div class="state-badge" id="banner-uf-code">RJ</div>
+        <div class="state-banner-text">
+          <h3>Informações adaptadas para <span id="banner-uf-name">Rio de Janeiro</span></h3>
+          <p id="banner-uf-summary">Detran-RJ • Delegacia Online RJ • UERJ &amp; CEDERJ</p>
+        </div>
+      </div>
+
+      <svg class="state-community-svg" viewBox="0 0 120 46" fill="none" aria-hidden="true">
+        <g class="anim-float">
+          <circle cx="26" cy="14" r="7" fill="#d9a07d"/>
+          <path d="M15 36c0-7 5-12 11-12s11 5 11 12" fill="#2d6a4f"/>
+        </g>
+        <g class="anim-float-delay">
+          <circle cx="60" cy="11" r="8" fill="#c98e6a"/>
+          <path d="M46 36c0-8 6-14 14-14s14 6 14 14" fill="#52b788"/>
+        </g>
+        <g class="anim-float">
+          <circle cx="94" cy="14" r="7" fill="#e6b89c"/>
+          <path d="M83 36c0-7 5-12 11-12s11 5 11 12" fill="#e9c46a" opacity="0.82"/>
+        </g>
+        <rect x="6" y="38" width="108" height="3" rx="1.5" fill="#2a3a34"/>
+      </svg>
+    </div>
+
+    <div class="controls-bar">
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Buscar tópico (ex: CLT, plano de saúde, funerário, empréstimo, juros, RG, ENEM)..."
+          aria-label="Filtrar tópicos no guia ativo"
+        />
+        <button type="button" id="search-clear" class="search-clear" aria-label="Limpar busca">Limpar</button>
+      </div>
+
+      <div class="progress-card" aria-label="Progresso do checklist pessoal">
+        <div class="progress-meta">
+          <span>Checklist pessoal</span>
+          <strong id="progress-text">0 / 0 (0%)</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="panel-brasileiro" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-br">
+      <div class="section-header">
+        <h2 class="section-title">Guia do <em>Brasileiro</em></h2>
+        <span class="section-count" id="count-br">10 módulos</span>
+      </div>
+
+      <div class="cards-grid" id="grid-br">
+
+        <article class="guide-card full-span" data-keywords="emergencia telefones policia samu bombeiros violencia mulher direitos humanos cvv saude mental caps ansiedade depressao"><canvas class="br-cena" data-c="emg" aria-hidden="true" style="aspect-ratio:320/110;width:100%"></canvas>
+<div class="card-top"><div class="card-title-group"><h3 class="card-title">Emergências e saúde mental</h3></div><span class="badge">Importante</span></div>
+<p class="card-desc">Ligações gratuitas. Salve estes números no celular.</p><div class="sub-grid"><div class="sub-box"><h4>Telefones <span>24 HORAS</span></h4><p><strong>190</strong> Polícia · <strong>192</strong> SAMU · <strong>193</strong> Bombeiros · <strong>180</strong> Atendimento à Mulher · <strong>100</strong> Direitos Humanos.</p></div>
+<div class="sub-box"><h4>Saúde mental <span>APOIO</span></h4><p>Procure a UBS ou o CAPS para atendimento gratuito. Para conversar agora, ligue <strong>188</strong> (CVV). Em risco imediato, ligue 192.</p></div>
+</div></article>
+<article class="guide-card full-span" data-keywords="documentos certidao nascimento cpf cin rg detran titulo eleitor carteira trabalho ctps alistamento militar cdi sus cnh bo perda delegacia"><svg class="br-cena" viewBox="0 0 320 110" role="img" aria-label="Atendimento no posto para tirar documentos"><rect x="0" y="0" width="320" height="110" rx="0" fill="#cfe8ef" class=""/><rect x="0" y="92" width="320" height="18" rx="0" fill="#b9a58c" class=""/><rect x="150" y="18" width="150" height="74" rx="0" fill="#f7f3e8" class=""/><rect x="150" y="18" width="150" height="16" rx="0" fill="#1d6fa5" class=""/><text x="225" y="30" fill="#fff" font-size="9" font-weight="700" text-anchor="middle" font-family="sans-serif">POSTO DE IDENTIFICAÇÃO</text><rect x="170" y="62" width="110" height="30" rx="0" fill="#8a6242" class=""/><g transform="translate(225 66) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#fff" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#8d5524" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -28L15 -14" fill="none" stroke="#8d5524" stroke-width="4" stroke-linecap="round" class=""/><circle cx="0" cy="-39" r="8" fill="#8d5524" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g><g transform="translate(120 100) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#009c3b" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#c68642" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -27L19 -22" fill="none" stroke="#c68642" stroke-width="4" stroke-linecap="round" class=""/><circle cx="0" cy="-39" r="8" fill="#c68642" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g><g class="br"><rect x="138" y="70" width="18" height="13" rx="2" fill="#ffdf00" class=""/></g><g transform="translate(60 100) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#e76f51" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#5c3a21" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -28L15 -14" fill="none" stroke="#5c3a21" stroke-width="4" stroke-linecap="round" class=""/><circle cx="0" cy="-39" r="8" fill="#5c3a21" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g></svg>
+          <div class="card-top">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4M6 16c0-1.5 1.3-2.5 3-2.5s3 1 3 2.5"/></svg>
+              </div>
+              <h3 class="card-title">Passo a passo: regularizar seus documentos em <span class="uf-bind" data-field="nome">Rio de Janeiro</span></h3>
+            </div>
+            <span class="badge">Essencial</span>
+          </div>
+          <p class="card-desc">A ordem mais simples é começar pela Certidão de Nascimento e CPF — com eles em mãos você emite ou recupera todos os outros documentos.</p>
+
+          <div class="sub-grid"><div class="sub-box"><h4>CNH: regras novas <span>CONTRAN 1.020/2025</span></h4><p>Autoescola não é mais obrigatória. Há curso teórico gratuito no app CNH do Brasil e o mínimo de aulas práticas é de 2 horas, com autoescola ou instrutor credenciado. As provas continuam.</p></div>
+
+            <div class="sub-box">
+              <h4>1. Certidão de Nascimento</h4>
+              <p>O "documento mãe". Peça 2ª via no cartório onde foi registrado ou em <a href="https://registrocivil.org.br" target="_blank" rel="noopener">registrocivil.org.br</a>. Para baixa renda, solicite isenção pelo <strong>CRAS</strong>.</p>
+            </div>
+            <div class="sub-box">
+              <h4>2. CPF</h4>
+              <p>Emissão e regularização pela <strong>Receita Federal</strong>, agências dos <strong>Correios</strong>, Banco do Brasil ou Caixa Econômica.</p>
+            </div>
+            <div class="sub-box">
+              <h4>3. CIN / Novo RG <span class="uf-bind" data-field="uf">RJ</span></h4>
+              <p>No seu estado, agende pelo <strong class="uf-bind" data-field="rg">Detran-RJ</strong>. A nova Carteira de Identidade Nacional (CIN) usa o próprio CPF como número único.</p>
+            </div>
+            <div class="sub-box">
+              <h4>4. Título de Eleitor &amp; e-Título</h4>
+              <p>Emita ou regularize no portal <strong>Autoatendimento do Eleitor (TSE)</strong>. Multas podem ser quitadas via Pix no app <strong>e-Título</strong>.</p>
+            </div>
+            <div class="sub-box">
+              <h4>5. Carteira de Trabalho (CTPS)</h4>
+              <p>Hoje é 100% digital. Baixe o app <strong>Carteira de Trabalho Digital</strong> e acesse com sua conta Gov.br.</p>
+            </div>
+            <div class="sub-box">
+              <h4>6. Alistamento Militar / CDI</h4>
+              <p>Obrigatório para homens no ano em que completam 18 anos (1º de janeiro a 30 de junho) em <a href="https://alistamento.eb.mil.br" target="_blank" rel="noopener">alistamento.eb.mil.br</a> ou na Junta de Serviço Militar. Mesmo dispensado, você precisa do <strong>CDI (Certificado de Dispensa de Incorporação)</strong>.</p>
+            </div>
+            <div class="sub-box">
+              <h4>7. Cartão do SUS</h4>
+              <p>Disponível no app <strong>Meu SUS Digital</strong> (via Gov.br) ou em qualquer posto de saúde levando CPF e documento com foto.</p>
+            </div>
+            <div class="sub-box">
+              <h4>8. CNH &amp; Perda de Documentos</h4>
+              <p>CNH pelo <strong class="uf-bind" data-field="detran">Detran-RJ</strong>. Se perdeu um documento, registre BO gratuito na <strong class="uf-bind" data-field="delegacia">Delegacia Online RJ</strong> antes de pedir a 2ª via.</p>
+            </div>
+          </div>
+
+          <div class="checklist">
+            <span class="checklist-title">Checklist de documentos</span>
+            <label class="check-item"><input type="checkbox" data-check-id="doc-certidao"><span>Tenho minha Certidão de Nascimento legível e guardada em local seguro</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="doc-cpf"><span>Conferi que meu CPF está "Regular" na Receita Federal</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="doc-cin"><span>Emiti ou agendei a nova CIN / RG no órgão do meu estado</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="doc-ctps-sus"><span>Acessei os apps Carteira de Trabalho Digital e Meu SUS Digital</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="doc-cdi"><span>(Homens 18+) Alistamento Militar / CDI regularizado</span></label>
+          </div>
+        </article>
+
+        <article class="guide-card full-span" data-keywords="clt contrato trabalho experiencia indeterminado determinado intermitente aprendiz estagio pj pejotizacao ferias 1/3 decimo terceiro fgts 8% multa 40% aviso previo hora extra adicional noturno insalubridade periculosidade justa causa direitos proibicoes empresa"><svg class="br-cena" viewBox="0 0 320 110" role="img" aria-label="Trabalhadora no ponto e ônibus lotado chegando"><rect x="0" y="0" width="320" height="110" rx="0" fill="#ffd6a5" class=""/><rect x="0" y="92" width="320" height="18" rx="0" fill="#555" class=""/><circle cx="286" cy="24" r="13" fill="#ffd23f" class="pl"/><rect x="10" y="48" width="42" height="44" rx="0" fill="#e9967a" class=""/><rect x="18" y="58" width="10" height="10" rx="0" fill="#2b3a4a" class=""/><rect x="35" y="58" width="10" height="10" rx="0" fill="#ffe08a" class=""/><rect x="8" y="44" width="46" height="5" rx="0" fill="#8a4b32" class=""/><g class="bus"><rect x="130" y="42" width="128" height="46" rx="8" fill="#2a9d8f" class=""/><rect x="138" y="50" width="18" height="16" rx="3" fill="#e8f6ff" class=""/><circle cx="147" cy="61" r="5" fill="#8d5524" class=""/><rect x="162" y="50" width="18" height="16" rx="3" fill="#e8f6ff" class=""/><circle cx="171" cy="61" r="5" fill="#c68642" class=""/><rect x="186" y="50" width="18" height="16" rx="3" fill="#e8f6ff" class=""/><circle cx="195" cy="61" r="5" fill="#f1c27d" class=""/><rect x="210" y="50" width="18" height="16" rx="3" fill="#e8f6ff" class=""/><circle cx="219" cy="61" r="5" fill="#5c3a21" class=""/><rect x="234" y="50" width="18" height="16" rx="3" fill="#e8f6ff" class=""/><circle cx="243" cy="61" r="5" fill="#e0ac69" class=""/><circle cx="155" cy="90" r="9" fill="#222" class=""/><circle cx="232" cy="90" r="9" fill="#222" class=""/><text x="194" y="80" fill="#fff" font-size="9" font-weight="700" text-anchor="middle" font-family="sans-serif">474 CENTRO</text></g><g transform="translate(95 104) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#f4a261" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#5c3a21" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -28L18 -40" fill="none" stroke="#5c3a21" stroke-width="4" stroke-linecap="round" class="wv"/><circle cx="0" cy="-39" r="8" fill="#5c3a21" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g></svg>
+          <div class="card-top">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+              </div>
+              <h3 class="card-title">Guia Completo da CLT: contratos, direitos e o que a empresa não pode fazer</h3>
+            </div>
+            <span class="badge">Direito Trabalhista</span>
+          </div>
+          <p class="card-desc">A Consolidação das Leis do Trabalho (CLT) protege quem trabalha com vínculo empregatício (subordinação, habitualidade, pessoalidade e salário).</p>
+
+          <div class="sub-grid"><div class="sub-box"><h4>Fim da escala 6x1 <span>NOVO</span></h4><p>Desde 16/12/2026: 2 dias de descanso remunerado por semana e jornada máxima de 42 horas, sem redução de salário. Em 16/12/2027 o limite cai para 40 horas (EC 141/2026). Há regras específicas; confira a sua categoria.</p></div>
+
+            <div class="sub-box">
+              <h4>Tipos de contrato <span>VÍNCULOS</span></h4>
+              <p><strong>Prazo indeterminado:</strong> o mais comum, sem data para acabar.<br><strong>Experiência:</strong> até <strong>90 dias</strong> (ex.: 45 + 45).<br><strong>Determinado:</strong> até 2 anos para demanda temporária.<br><strong>Intermitente:</strong> convocação por período com pagamento proporcional.<br><strong>Jovem Aprendiz (14–24 anos):</strong> jornada reduzida + curso.<br><strong>Estágio (Lei do Estágio):</strong> não é CLT; exige vínculo escolar.<br><strong>PJ (Pessoa Jurídica):</strong> sem vínculo. Exigir horário fixo e exclusividade de PJ caracteriza fraude (<em>pejotização</em>).</p>
+            </div>
+
+            <div class="sub-box">
+              <h4>Férias &amp; 13º Salário <span>ANUAL</span></h4>
+              <p><strong>Férias:</strong> a cada 12 meses trabalhados (período aquisitivo), você ganha <strong>30 dias de descanso</strong> com pagamento antecipado + <strong>1/3 constitucional</strong>. Pode dividir em até 3 períodos (um ≥ 14 dias e os outros ≥ 5 dias).<br><strong>Abono pecuniário:</strong> direito de "vender" até 1/3 (10 dias) das férias.<br><strong>13º salário:</strong> 1/12 por mês trabalhado (fração ≥ 15 dias conta como mês inteiro). Pago em duas parcelas: 1ª até <strong>30 de novembro</strong> e 2ª até <strong>20 de dezembro</strong>.</p>
+            </div>
+
+            <div class="sub-box">
+              <h4>FGTS, Rescisão &amp; Adicionais <span>FINANCEIRO</span></h4>
+              <p><strong>FGTS:</strong> depósito mensal de <strong>8%</strong> pela empresa (<strong>2%</strong> para Jovem Aprendiz). Na demissão sem justa causa, há <strong>multa de 40%</strong> sobre o saldo.<br><strong>Seguro-Desemprego:</strong> pago por 3 a 5 parcelas se demitido sem justa causa (exige carência mínima de meses trabalhados).<br><strong>Adicionais:</strong> hora extra (+50% no mínimo; +100% em domingo/feriado), adicional noturno (+20%, 22h–5h), insalubridade (10%–40% do salário mínimo) e periculosidade (+30% do salário base).</p>
+            </div>
+
+            <div class="sub-box">
+              <h4>O que a empresa NÃO pode fazer <span>PROIBIDO</span></h4>
+              <p>• <strong>Reter sua CTPS</strong> ou documentos originais.<br>• <strong>Exigir teste de gravidez</strong> ou atestado de esterilização na admissão.<br>• <strong>Assinar contrato "por fora"</strong> ou atrasar salário além do 5º dia útil.<br>• <strong>Descontar uniforme obrigatório</strong> ou ferramentas de trabalho.<br>• <strong>Impedir o intervalo</strong> de almoço (mín. 1h para jornadas &gt; 6h).<br>• <strong>Proibir idas ao banheiro</strong>, praticar assédio moral/sexual ou pagar menos que outra pessoa na mesma função (equiparação salarial).<br>• <strong>Demitir gestante</strong> (estabilidade até 5 meses após o parto) ou acidentado (12 meses após alta do INSS).</p>
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>Demissão e prazo:</strong> na demissão sem justa causa, a empresa tem até <strong>10 dias corridos</strong> após o término do contrato para pagar todas as verbas rescisórias e liberar guias do FGTS/Seguro-Desemprego.
+          </div>
+
+          <div class="checklist">
+            <span class="checklist-title">Checklist CLT</span>
+            <label class="check-item"><input type="checkbox" data-check-id="clt-extrato"><span>Conferi meus depósitos de FGTS no app FGTS da Caixa</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="clt-contrato"><span>Verifiquei meu salário, cargo e data de admissão na CTPS Digital</span></label>
+          </div>
+        </article>
+
+        <article class="guide-card full-span" data-keywords="saude ist dst aids hiv sifilis hpv hepatite gonorreia clamidia herpes camisinha preservativo prep pep sexo relacao sexual"><canvas class="br-cena" data-c="ist" aria-hidden="true" style="aspect-ratio:320/110;width:100%"></canvas>
+<div class="card-top"><div class="card-title-group"><h3 class="card-title">Saúde sexual: HIV/aids e outras infecções (IST)</h3></div><span class="badge">Prevenção</span></div>
+<p class="card-desc">IST são infecções transmitidas principalmente em relações sexuais sem camisinha. Muitas não dão sintomas, por isso o teste é importante. Teste e tratamento são gratuitos no SUS.</p><div class="sub-grid"><div class="sub-box"><h4>HIV e aids <span>SEM CURA, TEM CONTROLE</span></h4><p>HIV é o vírus; aids é a fase avançada da infecção. O tratamento gratuito controla o vírus e evita a aids, e quem mantém a carga viral indetectável não transmite por via sexual. Não se pega por abraço, beijo no rosto, talheres ou picada de mosquito.</p></div>
+<div class="sub-box"><h4>Sífilis <span>TEM CURA</span></h4><p>Pode começar com uma ferida que não dói e depois causar manchas no corpo. Também passa da gestante para o bebê: faça o teste no pré-natal.</p></div>
+<div class="sub-box"><h4>HPV e hepatite B <span>TÊM VACINA</span></h4><p>O HPV pode causar verrugas e câncer (como o de colo do útero). Veja no posto quem pode se vacinar. A hepatite B também tem vacina.</p></div>
+<div class="sub-box"><h4>Gonorreia, clamídia e herpes <span>SINAIS</span></h4><p>Corrimento, ardência ao urinar, feridas ou bolhas pedem consulta. Gonorreia e clamídia têm cura; o herpes tem controle. Não se automedique.</p></div>
+<div class="sub-box"><h4>Como se proteger <span>PrEP E PEP</span></h4><p>Use camisinha (de graça no posto). A PrEP é tomada antes, por quem quer se prevenir do HIV. <strong>Teve uma situação de risco? Procure a PEP o quanto antes, em até 72 horas</strong>; o tratamento dura 28 dias.</p></div>
+</div></article>
+<article class="guide-card full-span" data-keywords="saude doencas dengue chikungunya zika tuberculose hanseniase leptospirose diabetes hipertensao pressao gripe covid vacina"><canvas class="br-cena" data-c="doe" aria-hidden="true" style="aspect-ratio:320/110;width:100%"></canvas>
+<div class="card-top"><div class="card-title-group"><h3 class="card-title">Doenças comuns no Brasil: sinais de alerta</h3></div><span class="badge">Fique atento</span></div>
+<p class="card-desc">Informação geral, não substitui consulta. Na dúvida, procure a UBS. Emergência: SAMU 192. Dúvidas sobre o SUS: Disque Saúde 136.</p><div class="sub-grid"><div class="sub-box"><h4>Dengue, chikungunya e zika <span>MOSQUITO</span></h4><p>Febre, dor no corpo e manchas. <strong>Dor forte na barriga, vômitos persistentes, sangramento ou desmaio: vá logo ao pronto-socorro.</strong> Evite AAS e anti-inflamatórios. Elimine água parada.</p></div>
+<div class="sub-box"><h4>Gripe e covid-19 <span>RESPIRATÓRIAS</span></h4><p>Febre, tosse e dor de garganta. Falta de ar exige atendimento urgente. Mantenha a vacinação em dia.</p></div>
+<div class="sub-box"><h4>Tuberculose e hanseníase <span>TÊM CURA</span></h4><p>Tosse por 3 semanas ou mais pode ser tuberculose. Mancha na pele sem sensibilidade pode ser hanseníase. Tratamento gratuito no SUS.</p></div>
+<div class="sub-box"><h4>Leptospirose <span>ENCHENTES</span></h4><p>Febre e dor na panturrilha depois de contato com água de enchente ou esgoto: procure atendimento e conte sobre o contato.</p></div>
+<div class="sub-box"><h4>Pressão alta e diabetes <span>SILENCIOSAS</span></h4><p>Muitas vezes sem sintomas. Meça a pressão e faça exames de rotina no posto.</p></div>
+</div></article>
+<article class="guide-card full-span" data-keywords="plano saude sus ans carencia coparticipacao reembolso hospitalar ambulatorial obstetricia plano funerario auxilio funeral prefeitura cras seguro vida"><svg class="br-cena" viewBox="0 0 320 110" role="img" aria-label="Posto de saúde do bairro"><rect x="0" y="0" width="320" height="110" rx="0" fill="#d8f3dc" class=""/><rect x="0" y="92" width="320" height="18" rx="0" fill="#c9b79c" class=""/><g class="dr"><circle cx="40" cy="24" r="9" fill="#fff" class=""/><circle cx="52" cy="21" r="12" fill="#fff" class=""/><circle cx="65" cy="25" r="8" fill="#fff" class=""/></g><rect x="120" y="28" width="150" height="64" rx="0" fill="#fff" class=""/><rect x="120" y="28" width="150" height="15" rx="0" fill="#0077b6" class=""/><text x="195" y="39" fill="#fff" font-size="9" font-weight="700" text-anchor="middle" font-family="sans-serif">UBS / SUS</text><g class="pl"><rect x="188" y="50" width="14" height="32" rx="0" fill="#d62828" class=""/><rect x="179" y="59" width="32" height="14" rx="0" fill="#d62828" class=""/></g><g transform="translate(80 102) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#4ea8de" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#e0ac69" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -27L19 -22" fill="none" stroke="#e0ac69" stroke-width="4" stroke-linecap="round" class=""/><circle cx="0" cy="-39" r="8" fill="#e0ac69" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#ccc" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g><g transform="translate(290 102) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#fff" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#8d5524" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -28L18 -40" fill="none" stroke="#8d5524" stroke-width="4" stroke-linecap="round" class="wv"/><circle cx="0" cy="-39" r="8" fill="#8d5524" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g></svg>
+          <div class="card-top">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <h3 class="card-title">Planos de saúde &amp; plano funerário: como funcionam e se valem a pena</h3>
+            </div>
+            <span class="badge">Proteção Familiar</span>
+          </div>
+          <p class="card-desc">Entender a diferença entre o que o Estado oferece de graça e o que você paga no privado evita contratos abusivos e gastos desnecessários.</p>
+
+          <div class="sub-grid">
+            <div class="sub-box">
+              <h4>Plano de Saúde: o que é e como funciona <span>ANS</span></h4>
+              <p>É um contrato mensal regulado pela <strong>ANS</strong> que dá acesso a rede privada de hospitais, clínicas e laboratórios. Tipos principais: <strong>ambulatorial</strong> (consultas e exames), <strong>hospitalar</strong> (internação/cirurgia) e <strong>obstetrícia</strong> (pré-natal e parto).<br><strong>Carência:</strong> tempo de espera para usar após contratar (ex.: urgência em 24h; consultas/exames até 180 dias; parto até 300 dias).<br><strong>Coparticipação:</strong> mensalidade menor, mas você paga uma taxa extra a cada consulta ou exame.</p>
+            </div>
+
+            <div class="sub-box">
+              <h4>Vale a pena pagar plano de saúde? <span>ANÁLISE</span></h4>
+              <p><strong>Costuma valer a pena</strong> se a empresa subsidia (benefício CLT), se você tem dependentes (crianças/idosos), doença crônica que exige consultas frequentes ou quer fugir de filas em cirurgias eletivas.<br><strong>Pode não compensar</strong> se comprometer mais de 10–15% da sua renda líquida sendo jovem e saudável: muitas vezes o <strong>SUS</strong> (para vacinas, emergência grave e remédios) somado a consultas particulares avulsas ou clínicas populares sai muito mais barato.</p>
+            </div>
+
+            <div class="sub-box">
+              <h4>Plano Funerário: o que é e cuidados <span>PREVENÇÃO</span></h4>
+              <p>Contrato mensal que cobre despesas de velório, caixão, traslado, sepultamento ou cremação em momento de luto, evitando gastos repentinos elevados.<br><strong>O que checar antes de assinar:</strong> carência (geralmente 90–180 dias), limite de quilometragem do traslado, idade máxima de dependentes, se inclui taxa do cemitério/jazigo ou apenas o serviço funerário.<br><strong>Alternativa gratuita:</strong> famílias de baixa renda têm direito ao <strong>sepultamento gratuito</strong> (benefício eventual) solicitado via CRAS / assistência social da prefeitura.</p>
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>Atenção aos contratos:</strong> nunca assine plano de saúde ou funerário com pressa. Antes de fechar, confirme o registro da operadora no site da <strong>ANS</strong> (para saúde) e leia o contrato completo sobre reajustes anuais por faixa etária.
+          </div>
+
+          <div class="checklist">
+            <span class="checklist-title">Checklist proteção</span>
+            <label class="check-item"><input type="checkbox" data-check-id="saude-plano"><span>Avaliei se faz sentido ter plano de saúde ou usar SUS + reserva médica</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="saude-funerario"><span>Conferi as regras de auxílio-funeral/contrato familiar da minha casa</span></label>
+          </div>
+        </article>
+
+        <article class="guide-card full-span" data-keywords="financas dinheiro orcamento o que nao fazer emprestimo consignado pessoal agiotagem cartao credito rotativo cheque especial juros compostos reserva emergencia golpes pix divida renegociacao"><svg class="br-cena" viewBox="0 0 320 110" role="img" aria-label="Feira livre com frutas e troco contado"><rect x="0" y="0" width="320" height="110" rx="0" fill="#bde0fe" class=""/><rect x="0" y="92" width="320" height="18" rx="0" fill="#8d99ae" class=""/><circle cx="30" cy="24" r="13" fill="#ffd23f" class="pl"/><rect x="96" y="30" width="5" height="62" rx="0" fill="#6b4a2f" class=""/><rect x="236" y="30" width="5" height="62" rx="0" fill="#6b4a2f" class=""/><path d="M90 22h26v18q-13 12 -26 0Z" fill="#fff" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M116 22h26v18q-13 12 -26 0Z" fill="#e63946" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M142 22h26v18q-13 12 -26 0Z" fill="#fff" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M168 22h26v18q-13 12 -26 0Z" fill="#e63946" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M194 22h26v18q-13 12 -26 0Z" fill="#fff" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M220 22h26v18q-13 12 -26 0Z" fill="#e63946" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><g transform="translate(168 74) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#ffb703" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#c68642" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -28L15 -14" fill="none" stroke="#c68642" stroke-width="4" stroke-linecap="round" class=""/><circle cx="0" cy="-39" r="8" fill="#c68642" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g><rect x="96" y="66" width="145" height="26" rx="0" fill="#a47148" class=""/><circle cx="108" cy="64" r="7" fill="#ff8800" class=""/><circle cx="122" cy="64" r="7" fill="#ff8800" class=""/><circle cx="136" cy="64" r="7" fill="#ff8800" class=""/><circle cx="150" cy="64" r="7" fill="#70e000" class=""/><circle cx="164" cy="64" r="7" fill="#70e000" class=""/><circle cx="178" cy="64" r="7" fill="#70e000" class=""/><circle cx="192" cy="64" r="7" fill="#ffd60a" class=""/><circle cx="206" cy="64" r="7" fill="#ffd60a" class=""/><circle cx="220" cy="64" r="7" fill="#ffd60a" class=""/><circle cx="234" cy="64" r="7" fill="#d00000" class=""/><g transform="translate(66 104) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#6a4c93" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#8d5524" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -27L19 -22" fill="none" stroke="#8d5524" stroke-width="4" stroke-linecap="round" class=""/><circle cx="0" cy="-39" r="8" fill="#8d5524" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g><circle cx="96" cy="76" r="6" fill="#ffd23f" class="br"/></svg>
+          <div class="card-top">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <h3 class="card-title">Finanças na realidade brasileira: o que não fazer, empréstimos e juros</h3>
+            </div>
+            <span class="badge warm">Sobrevivência Financeira</span>
+          </div>
+          <p class="card-desc">No Brasil os juros de crédito estão entre os mais altos do mundo. Entender como bancos e empréstimos funcionam protege seu salário.</p>
+
+          <div class="sub-grid">
+            <div class="sub-box">
+              <h4>O que NÃO fazer com seu dinheiro <span>ARMADILHAS</span></h4>
+              <p>• <strong>Pagar apenas o mínimo do cartão:</strong> o restante entra no <em>rotativo</em>, a dívida mais cara do país.<br>• <strong>Viver no cheque especial:</strong> é um empréstimo automático de juros altíssimos.<br>• <strong>Emprestar nome ou cartão:</strong> se a pessoa não pagar, a dívida e o nome negativado ficam no <strong>seu CPF</strong>.<br>• <strong>Apostas/jogos como "renda extra":</strong> plataformas de apostas e esquemas de lucro fácil são feitos para o usuário perder no longo prazo.<br>• <strong>Pagar conta sem conferir fatura:</strong> sempre cheque assinaturas e tarifas bancárias ocultas (você tem direito à <strong>conta corrente gratuita</strong> pelos Serviços Essenciais do Banco Central).</p>
+            </div>
+
+            <div class="sub-box">
+              <h4>Tipos de Empréstimo <span>CRÉDITO</span></h4>
+              <p><strong>Consignado (INSS / servidor / CLT convênio):</strong> desconto direto no salário/benefício; juros menores, mas compromete sua renda mensal fixa.<br><strong>Empréstimo pessoal:</strong> liberado pelo banco sem garantia; juros bem mais altos.<br><strong>Financiamento (carro/casa):</strong> o bem fica em garantia até a quitação.<br><strong>Agiotagem (proibida/perigosa):</strong> juros abusivos ilegais e risco real de ameaça/coação. Nunca recorra a agiotas.</p>
+            </div>
+
+            <div class="sub-box">
+              <h4>Reserva de Emergência &amp; Pix Seguro <span>HÁBITO</span></h4>
+              <p>Antes de investir em qualquer coisa complexa, junte uma <strong>reserva de emergência</strong> (comece com R$ 500 ou 1 mês de gastos em uma poupança ou CDB de liquidez diária de banco sólido).<br><strong>Golpes comuns:</strong> falso gerente pedindo transferência via Pix, boleto alterado e empréstimo que exige "depósito antecipado de taxa" (<strong>nenhum banco sério cobra para liberar empréstimo</strong>).</p>
+            </div>
+
+            <div class="sub-box">
+              <h4>Se já estiver endividado <span>SAÍDA</span></h4>
+              <p><strong>1.</strong> Liste todas as dívidas do maior para o menor juro.<br><strong>2.</strong> Priorize contas essenciais (moradia, luz, água, comida) antes do cartão.<br><strong>3.</strong> Nunca faça um empréstimo novo com juros mais altos só para "empurrar" o problema.<br><strong>4.</strong> Negocie diretamente no <strong>Serasa Limpa Nome</strong>, feirões oficiais ou <strong>Consumidor.gov.br</strong> — dívidas antigas costumam ter descontos grandes à vista.</p>
+            </div>
+          </div>
+
+          <div class="checklist">
+            <span class="checklist-title">Checklist financeiro</span>
+            <label class="check-item"><input type="checkbox" data-check-id="fin-reserva"><span>Separei minha primeira meta de reserva de emergência (mesmo que pequena)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="fin-tarifa"><span>Conferi se não estou pagando tarifa desnecessária na minha conta bancária</span></label>
+          </div>
+        </article>
+
+        <article class="guide-card full-span" data-keywords="beneficios perfil mae gestante salario maternidade licenca creche jovem id jovem aprendiz baixa renda cadunico bolsa familia tarifa social bpc loas idoso pcd farmacia popular"><svg class="br-cena" viewBox="0 0 320 110" role="img" aria-label="Família e idoso na praça"><rect x="0" y="0" width="320" height="110" rx="0" fill="#caf0f8" class=""/><rect x="0" y="92" width="320" height="18" rx="0" fill="#74c69d" class=""/><circle cx="286" cy="24" r="13" fill="#ffd23f" class="pl"/><path d="M40 92V55" fill="none" stroke="#7f5539" stroke-width="7" stroke-linecap="round" class=""/><g class="sw"><circle cx="40" cy="45" r="24" fill="#2d6a4f" class=""/><circle cx="60" cy="52" r="15" fill="#40916c" class=""/></g><g transform="translate(130 104) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#e5383b" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#5c3a21" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -27L19 -22" fill="none" stroke="#5c3a21" stroke-width="4" stroke-linecap="round" class=""/><circle cx="0" cy="-39" r="8" fill="#5c3a21" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g><g transform="translate(160 104) scale(0.65)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#ffd60a" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#c68642" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -28L18 -40" fill="none" stroke="#c68642" stroke-width="4" stroke-linecap="round" class="wv"/><circle cx="0" cy="-39" r="8" fill="#c68642" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g><rect x="205" y="80" width="70" height="6" rx="0" fill="#7f5539" class=""/><g transform="translate(228 102) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#8338ec" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#e0ac69" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -28L15 -14" fill="none" stroke="#e0ac69" stroke-width="4" stroke-linecap="round" class=""/><circle cx="0" cy="-39" r="8" fill="#e0ac69" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#ddd" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g><path d="M245 80v24" fill="none" stroke="#444" stroke-width="2" stroke-linecap="round" class=""/></svg>
+          <div class="card-top">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3 class="card-title">Benefícios por perfil de vida: mãe, jovem, idoso e PcD</h3>
+            </div>
+            <span class="badge">Direitos por Perfil</span>
+          </div>
+          <p class="card-desc">A maioria dos benefícios federais exige o <strong>CadÚnico</strong> atualizado no CRAS. Veja o que se aplica diretamente à sua fase de vida:</p>
+
+          <div class="sub-grid"><div class="sub-box"><h4>Gás do Povo <span>CADÚNICO</span></h4><p>Vem substituindo o Auxílio Gás, com recarga do botijão para famílias elegíveis. Consulte as regras no CRAS ou no app oficial.</p></div>
+
+            <div class="sub-box">
+              <h4>Mãe &amp; Gestante <span>MATERNIDADE</span></h4>
+              <p><strong>Salário-Maternidade:</strong> 120 dias de benefício (CLT, MEI, doméstica, desempregada no período de graça ou segurada especial).<br><strong>Estabilidade:</strong> CLT não pode ser demitida sem justa causa da confirmação da gravidez até <strong>5 meses após o parto</strong>.<br><strong>Bolsa Família + Adicionais:</strong> R$ 150 por criança de 0 a 6 anos e R$ 50 para gestantes/nutrizes.<br><strong>Amamentação:</strong> 2 descansos de 30 min por dia até os 6 meses do bebê. <strong>Direito a creche pública</strong> (0 a 3 anos) e atendimento pré-natal gratuito no SUS.</p>
+            </div>
+
+            <div class="sub-box">
+              <h4>Jovem (14 a 29 anos) <span>JUVENTUDE</span></h4>
+              <p><strong>ID Jovem (15–29 anos, CadÚnico):</strong> meia-entrada cultural/esportiva e passagens interestaduais de ônibus (2 vagas grátis + 2 com 50% de desconto por veículo).<br><strong>Pé-de-Meia:</strong> poupança estudantil para jovens de baixa renda no Ensino Médio público.<br><strong>Jovem Aprendiz (14–24 anos):</strong> primeiro emprego formal com carteira assinada e capacitação.<br><strong>Isenção de taxa:</strong> ENEM, vestibulares e concursos para inscritos no CadÚnico.</p>
+            </div>
+
+            <div class="sub-box">
+              <h4>Idoso (60+ / 65+) &amp; PcD <span>PROTEÇÃO</span></h4>
+              <p><strong>Estatuto da Pessoa Idosa (60+):</strong> gratuidade no transporte urbano municipal (65+ obrigatório por lei federal; muitos municípios dão aos 60+), fila preferencial e meia-entrada.<br><strong>BPC / LOAS:</strong> 1 salário mínimo mensal para idosos <strong>65+</strong> ou <strong>pessoas com deficiência (PcD)</strong> de baixa renda, mesmo sem nunca ter contribuído ao INSS.<br><strong>CIPTEA / Passe Livre:</strong> gratuidade interestadual para PcD de baixa renda e atendimento prioritário.</p>
+            </div>
+
+            <div class="sub-box">
+              <h4>Família &amp; Baixa Renda <span>CADÚNICO</span></h4>
+              <p><strong>Bolsa Família:</strong> transferência mensal de renda conforme faixa de renda per capita.<br><strong>Tarifa Social (Luz e Água):</strong> desconto expressivo na conta de energia elétrica (até 65%) e água.<br><strong>Auxílio Gás:</strong> subsídio bimestral para compra do botijão de gás de 13 kg.<br><strong>Farmácia Popular:</strong> medicamentos gratuitos (hipertensão, diabetes, asma, contraceptivos e fraldas geriátricas com receita e CPF).</p>
+            </div>
+          </div>
+
+          <div class="checklist">
+            <span class="checklist-title">Checklist de benefícios</span>
+            <label class="check-item"><input type="checkbox" data-check-id="ben-cras"><span>Conferi meu enquadramento no CadÚnico / CRAS mais próximo</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="ben-idjovem"><span>(15–29 anos, baixa renda) Emiti a carteirinha do ID Jovem</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="ben-perfil"><span>Identifiquei pelo menos um benefício específico do meu perfil</span></label>
+          </div>
+        </article>
+
+        <article class="guide-card full-span" data-keywords="alistamento militar exercito cdi reservista dispensa 18 anos multa refratario passaporte sair pais concurso publico emprego clt banco cpf regular titulo eleitor consequencia ausencia documentos"><svg class="br-cena" viewBox="0 0 320 110" role="img" aria-label="Jovem no quartel com a bandeira do Brasil"><rect x="0" y="0" width="320" height="110" rx="0" fill="#a9d6e5" class=""/><rect x="0" y="92" width="320" height="18" rx="0" fill="#6a994e" class=""/><g class="dr"><circle cx="40" cy="24" r="9" fill="#fff" class=""/><circle cx="52" cy="21" r="12" fill="#fff" class=""/><circle cx="65" cy="25" r="8" fill="#fff" class=""/></g><rect x="246" y="24" width="3" height="68" rx="0" fill="#ddd" class=""/><g class="fl"><rect x="249" y="26" width="42" height="28" rx="0" fill="#009c3b" class=""/><path d="M253 40L270 29L287 40L270 51Z" fill="#ffdf00" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><circle cx="270" cy="40" r="6" fill="#002776" class=""/></g><rect x="100" y="42" width="110" height="50" rx="0" fill="#b7b7a4" class=""/><text x="155" y="56" fill="#283618" font-size="9" font-weight="700" text-anchor="middle" font-family="sans-serif">JUNTA MILITAR</text><rect x="142" y="66" width="24" height="26" rx="0" fill="#283618" class=""/><g transform="translate(70 104) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#606c38" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#8d5524" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -28L18 -40" fill="none" stroke="#8d5524" stroke-width="4" stroke-linecap="round" class="wv"/><circle cx="0" cy="-39" r="8" fill="#8d5524" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g></svg>
+          <div class="card-top">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <h3 class="card-title">Alistamento militar obrigatório &amp; o que acontece se você não tiver documentos em dia</h3>
+            </div>
+            <span class="badge warm">Obrigatório</span>
+          </div>
+          <p class="card-desc">No Brasil, a falta de um documento básico ou de quitação com o Exército/Justiça Eleitoral bloqueia etapas inteiras da vida civil — inclusive sair do país.</p>
+
+          <div class="sub-grid"><div class="sub-box"><h4>Mulheres no serviço militar <span>VOLUNTÁRIO</span></h4><p>Mulheres podem se alistar voluntariamente no ano em que completam 18 anos, conforme as vagas e os municípios participantes.</p></div>
+
+            <div class="sub-box">
+              <h4>Alistamento Militar (Exército) <span>18 ANOS</span></h4>
+              <p>Obrigatório para todos os homens brasileiros no ano em que completam <strong>18 anos</strong> (de 1º de janeiro a 30 de junho) em <a href="https://alistamento.eb.mil.br" target="_blank" rel="noopener">alistamento.eb.mil.br</a>.<br><strong>Se não se alistar no prazo:</strong> fica em débito com o Serviço Militar, paga multa e, se não comparecer à seleção, é considerado <em>refratário</em>.<br><strong>Quem tem o CDI:</strong> a maioria é dispensada do quartel, mas precisa emitir e guardar o <strong>Certificado de Dispensa de Incorporação (CDI)</strong>.</p>
+            </div>
+
+            <div class="sub-box">
+              <h4>Sem Reservista / CDI <span>BLOQUEIOS</span></h4>
+              <p>• <strong>Não pode emitir passaporte</strong> nem sair do país legalmente.<br>• <strong>Não pode tomar posse em concurso público</strong> nem assinar contrato com órgãos públicos.<br>• <strong>Não pode se matricular</strong> em universidades públicas.<br>• <strong>Dificuldade em emprego CLT:</strong> muitas empresas exigem o CDI na admissão.<br>• <strong>Não pode receber prêmios</strong> da Loteria Federal ou abrir certas contas bancárias.</p>
+            </div>
+
+            <div class="sub-box">
+              <h4>Sem CPF Regular ou CIN / RG <span>BLOQUEIOS</span></h4>
+              <p>• <strong>CPF suspenso/pendente:</strong> bloqueia conta bancária, Pix, cartões, matrícula escolar, bolsa de estudos e contratação formal.<br>• <strong>Sem RG / CIN atualizado:</strong> impede embarque em voos domésticos, abertura de conta, prova de ENEM/concurso e retirada de benefícios sociais.<br>• <strong>Como resolver:</strong> regularize o CPF na Receita Federal e agende a CIN no órgão do seu estado (<strong class="uf-bind" data-field="rg">Detran-RJ</strong>).</p>
+            </div>
+
+            <div class="sub-box">
+              <h4>Sem Título de Eleitor regular <span>BLOQUEIOS</span></h4>
+              <p>• 3 eleições seguidas sem votar, justificar ou pagar multa cancelam o título.<br>• <strong>Impede:</strong> emitir passaporte, prestar concurso público, renovar matrícula em universidade pública e obter empréstimos em bancos públicos (Caixa/BB).<br>• <strong>Solução rápida:</strong> pague as multas (valor baixo) via Pix no app <strong>e-Título</strong> ou no site do TSE.</p>
+            </div>
+          </div>
+
+          <div class="checklist">
+            <span class="checklist-title">Checklist de regularidade civil</span>
+            <label class="check-item"><input type="checkbox" data-check-id="reg-cdi"><span>(Homens 18+) Estou quite com o Serviço Militar (CDI ou Reservista em mãos)</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="reg-geral"><span>Conferi que CPF, Título de Eleitor e RG/CIN estão sem pendências</span></label>
+          </div>
+        </article>
+
+        <article class="guide-card" data-keywords="govbr gov.br prata ouro nivel validacao facial biometria tse banco assinatura digital 2fa"><svg class="br-cena" viewBox="0 0 320 110" role="img" aria-label="Rapaz na laje usando o celular, com pipa no céu"><rect x="0" y="0" width="320" height="110" rx="0" fill="#90dbf4" class=""/><rect x="0" y="92" width="320" height="18" rx="0" fill="#b5651d" class=""/><circle cx="286" cy="24" r="13" fill="#ffd23f" class="pl"/><rect x="150" y="50" width="42" height="42" rx="0" fill="#f4a261" class=""/><rect x="158" y="60" width="10" height="10" rx="0" fill="#2b3a4a" class=""/><rect x="175" y="60" width="10" height="10" rx="0" fill="#ffe08a" class=""/><rect x="148" y="46" width="46" height="5" rx="0" fill="#8a4b32" class=""/><rect x="195" y="36" width="42" height="56" rx="0" fill="#90be6d" class=""/><rect x="203" y="46" width="10" height="10" rx="0" fill="#2b3a4a" class=""/><rect x="220" y="46" width="10" height="10" rx="0" fill="#ffe08a" class=""/><rect x="193" y="32" width="46" height="5" rx="0" fill="#8a4b32" class=""/><rect x="240" y="56" width="42" height="36" rx="0" fill="#e76f94" class=""/><rect x="248" y="66" width="10" height="10" rx="0" fill="#2b3a4a" class=""/><rect x="265" y="66" width="10" height="10" rx="0" fill="#ffe08a" class=""/><rect x="238" y="52" width="46" height="5" rx="0" fill="#8a4b32" class=""/><g class="sw"><path d="M105 8L122 24L105 44L88 24Z" fill="#ffd60a" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M105 44Q120 60 75 72" fill="none" stroke="#333" stroke-width="1" stroke-linecap="round" class=""/></g><g transform="translate(60 94) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#009c3b" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#5c3a21" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -27L19 -22" fill="none" stroke="#5c3a21" stroke-width="4" stroke-linecap="round" class=""/><circle cx="0" cy="-39" r="8" fill="#5c3a21" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g><rect x="78" y="62" width="9" height="16" rx="2" fill="#111" class=""/><circle cx="82" cy="70" r="3" fill="#74c69d" class="bk"/></svg>
+          <div class="card-top">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <h3 class="card-title">Conta Gov.br no nível Ouro</h3>
+            </div>
+            <span class="badge">Digital</span>
+          </div>
+          <p class="card-desc">Sua identidade digital para acessar INSS, CTPS, ENEM, assinatura eletrônica gratuita e serviços públicos sem filas.</p>
+          <ul class="step-list">
+            <li><strong>Bronze:</strong> Criada apenas com CPF e dados básicos.</li>
+            <li><strong>Prata:</strong> Valide entrando pelo app de um banco credenciado (BB, Caixa, Bradesco, Itaú, Santander, Nubank) ou com biometria da <strong>CNH</strong>.</li>
+            <li><strong>Ouro:</strong> Faça validação facial no app usando a biometria do <strong>TSE</strong>, QR Code da nova <strong>CIN</strong> ou Certificado Digital ICP-Brasil.</li>
+          </ul>
+          <div class="checklist">
+            <span class="checklist-title">Checklist Gov.br</span>
+            <label class="check-item"><input type="checkbox" data-check-id="gov-app"><span>Instalei o app Gov.br e ativei a verificação em duas etapas</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="gov-ouro"><span>Aumentei minha conta para o nível Prata ou Ouro</span></label>
+          </div>
+        </article>
+
+        <article class="guide-card" data-keywords="voto eleicao idade 16 17 18 69 70 obrigatorio facultativo multa pix etitulo tse cancelado"><svg class="br-cena" viewBox="0 0 320 110" role="img" aria-label="Eleitora votando na urna eletrônica"><rect x="0" y="0" width="320" height="110" rx="0" fill="#e9ecef" class=""/><rect x="0" y="92" width="320" height="18" rx="0" fill="#adb5bd" class=""/><rect x="30" y="20" width="80" height="20" rx="4" fill="#1d3557" class=""/><text x="70" y="34" fill="#fff" font-size="9" font-weight="700" text-anchor="middle" font-family="sans-serif">SEÇÃO 042</text><rect x="150" y="66" width="110" height="8" rx="0" fill="#8a6242" class=""/><path d="M160 74v18M250 74v18" fill="none" stroke="#8a6242" stroke-width="5" stroke-linecap="round" class=""/><rect x="172" y="34" width="70" height="32" rx="3" fill="#ddd8c4" class=""/><rect x="177" y="39" width="34" height="22" rx="0" fill="#bfe3c0" class=""/><rect x="216" y="40" width="5" height="4" rx="0" fill="#222" class=""/><rect x="223" y="40" width="5" height="4" rx="0" fill="#222" class=""/><rect x="230" y="40" width="5" height="4" rx="0" fill="#222" class=""/><rect x="216" y="46" width="5" height="4" rx="0" fill="#222" class=""/><rect x="223" y="46" width="5" height="4" rx="0" fill="#222" class=""/><rect x="230" y="46" width="5" height="4" rx="0" fill="#222" class=""/><rect x="216" y="52" width="5" height="4" rx="0" fill="#222" class=""/><rect x="223" y="52" width="5" height="4" rx="0" fill="#222" class=""/><rect x="230" y="52" width="5" height="4" rx="0" fill="#222" class=""/><rect x="216" y="59" width="20" height="4" rx="0" fill="#2a9d44" class="bk"/><g transform="translate(130 104) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#ff6b6b" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#c68642" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -27L19 -22" fill="none" stroke="#c68642" stroke-width="4" stroke-linecap="round" class=""/><circle cx="0" cy="-39" r="8" fill="#c68642" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g></svg>
+          <div class="card-top">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </div>
+              <h3 class="card-title">Voto &amp; Justiça Eleitoral</h3>
+            </div>
+            <span class="badge warm">18–69 anos</span>
+          </div>
+          <ul class="step-list">
+            <li><strong>Menos de 16 anos:</strong> Não pode votar.</li>
+            <li><strong>16 e 17 anos:</strong> Voto <strong>facultativo</strong> (opcional).</li>
+            <li><strong>18 a 69 anos:</strong> Voto <strong>obrigatório</strong>.</li>
+            <li><strong>70+ anos ou não alfabetizados:</strong> Voto <strong>facultativo</strong>.</li>
+            <li><strong>No dia da eleição:</strong> Leve documento oficial com foto ou o app <strong>e-Título</strong> atualizado.</li>
+          </ul>
+          <div class="callout">
+            <strong>Fique atento:</strong> 3 eleições seguidas sem votar, justificar ou pagar multa cancelam o título — impedindo passaporte, matrícula em universidade pública e posse em concursos.
+          </div>
+          <div class="checklist">
+            <span class="checklist-title">Checklist eleitoral</span>
+            <label class="check-item"><input type="checkbox" data-check-id="voto-etitulo"><span>Baixei o e-Título e conferi minha Zona e Seção</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="voto-quitacao"><span>Verifiquei minha quitação eleitoral (sem multas pendentes)</span></label>
+          </div>
+        </article>
+
+        <article class="guide-card full-span" data-keywords="mei gov.br/mei das cnpj imposto renda irpf serasa spc consumidor.gov.br defensoria publica direitos consumidor cdc arrependimento 7 dias garantia"><svg class="br-cena" viewBox="0 0 320 110" role="img" aria-label="Ambulante vendendo no calçadão"><rect x="0" y="0" width="320" height="110" rx="0" fill="#ffc8a2" class=""/><rect x="0" y="92" width="320" height="18" rx="0" fill="#eee" class=""/><circle cx="286" cy="24" r="13" fill="#ffd23f" class="pl"/><path d="M0 100q20 -10 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round" class=""/><path d="M185 66V28" fill="none" stroke="#555" stroke-width="3" stroke-linecap="round" class=""/><path d="M140 36Q185 4 230 36Z" fill="#06d6a0" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><rect x="145" y="62" width="80" height="24" rx="4" fill="#ef476f" class=""/><text x="185" y="78" fill="#fff" font-size="9" font-weight="700" text-anchor="middle" font-family="sans-serif">AÇAÍ • MEI</text><circle cx="160" cy="90" r="7" fill="#222" class=""/><circle cx="210" cy="90" r="7" fill="#222" class=""/><g transform="translate(255 100) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#ffd166" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#8d5524" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -28L18 -40" fill="none" stroke="#8d5524" stroke-width="4" stroke-linecap="round" class="wv"/><circle cx="0" cy="-39" r="8" fill="#8d5524" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g></svg>
+          <div class="card-top">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h3 class="card-title">MEI, IRPF, Direito do Consumidor &amp; Justiça Gratuita</h3>
+            </div>
+            <span class="badge">Vida adulta</span>
+          </div>
+          <div class="sub-grid"><div class="sub-box"><h4>Isenção do Imposto de Renda <span>DESDE 2026</span></h4><p>Quem ganha até R$ 5.000 por mês ficou isento do imposto mensal. Ainda pode haver obrigação de declarar por outros critérios.</p></div>
+
+            <div class="sub-box">
+              <h4>MEI (Autônomos)</h4>
+              <p>Abra CNPJ gratuito em <code>gov.br/mei</code> para emitir nota fiscal e garantir cobertura previdenciária (INSS) pagando uma guia mensal reduzida (DAS).</p>
+            </div>
+            <div class="sub-box">
+              <h4>Imposto de Renda &amp; CPF</h4>
+              <p>Declare o IRPF se ultrapassar o limite anual da Receita Federal. Consulte seu CPF e negocie dívidas de graça no <strong>Serasa</strong> ou <strong>Consumidor.gov.br</strong>.</p>
+            </div>
+            <div class="sub-box">
+              <h4>Direito do Consumidor (CDC)</h4>
+              <p>Compras online podem ser canceladas em até <strong>7 dias</strong> após o recebimento (Direito de Arrependimento). Garantia legal: 30 dias (não duráveis) e 90 dias (duráveis).</p>
+            </div>
+            <div class="sub-box">
+              <h4>Defensoria Pública</h4>
+              <p>Sem condições de pagar advogado? Procure gratuitamente a <strong class="uf-bind" data-field="defensoria">Defensoria Pública do Rio de Janeiro (DPRJ)</strong>.</p>
+            </div>
+          </div>
+          <div class="checklist">
+            <span class="checklist-title">Checklist financeiro &amp; legal</span>
+            <label class="check-item"><input type="checkbox" data-check-id="fin-serasa"><span>Consultei meu CPF gratuitamente no Serasa</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="fin-inss"><span>Acessei o app Meu INSS para conferir minhas contribuições</span></label>
+          </div>
+        </article><article class="guide-card full-span" data-keywords="moradia aluguel inquilino contrato caucao despejo minha casa minha vida"><canvas class="br-cena" data-c="mor" aria-hidden="true" style="aspect-ratio:320/110;width:100%"></canvas>
+<div class="card-top"><div class="card-title-group"><h3 class="card-title">Moradia e aluguel</h3></div><span class="badge">Casa</span></div>
+<p class="card-desc">O que conferir antes de assinar e onde buscar ajuda.</p><div class="sub-grid"><div class="sub-box"><h4>Contrato de aluguel <span>LEI DO INQUILINATO</span></h4><p>Faça por escrito, com vistoria e fotos. A lei permite só uma forma de garantia (caução, fiador ou seguro); caução em dinheiro vai até 3 aluguéis.</p></div>
+<div class="sub-box"><h4>Despejo e reparos <span>DIREITOS</span></h4><p>O dono não pode tirar você à força nem cortar água ou luz. Problemas anteriores à locação são, em regra, dele. Procure a Defensoria.</p></div>
+<div class="sub-box"><h4>Minha Casa Minha Vida <span>FINANCIAMENTO</span></h4><p>Programa habitacional por faixas de renda. Consulte a Caixa ou a prefeitura.</p></div>
+</div></article>
+<article class="guide-card full-span" data-keywords="inss aposentadoria auxilio doenca incapacidade pensao por morte contribuicao"><canvas class="br-cena" data-c="inss" aria-hidden="true" style="aspect-ratio:320/110;width:100%"></canvas>
+<div class="card-top"><div class="card-title-group"><h3 class="card-title">INSS e aposentadoria</h3></div><span class="badge">Previdência</span></div>
+<p class="card-desc">Quem contribui tem proteção hoje e no futuro. Consulte o app Meu INSS ou ligue 135.</p><div class="sub-grid"><div class="sub-box"><h4>Quem contribui <span>INSS</span></h4><p>CLT tem desconto em folha; MEI paga pelo DAS; autônomos e quem não tem renda podem contribuir por conta própria.</p></div>
+<div class="sub-box"><h4>Benefícios <span>PROTEÇÃO</span></h4><p>Aposentadoria, auxílio por incapacidade, salário-maternidade e pensão por morte, cada um com suas regras de carência e idade.</p></div>
+</div></article>
+<article class="guide-card full-span" data-keywords="primeiro emprego curriculo jovem aprendiz sine instituto federal curso tecnico encceja eja"><canvas class="br-cena" data-c="emp" aria-hidden="true" style="aspect-ratio:320/110;width:100%"></canvas>
+<div class="card-top"><div class="card-title-group"><h3 class="card-title">Primeiro emprego e ensino técnico</h3></div><span class="badge">Começo</span></div>
+<p class="card-desc">Caminhos para quem está começando ou voltando a estudar.</p><div class="sub-grid"><div class="sub-box"><h4>Emprego <span>JOVEM</span></h4><p>Currículo de uma página, cadastro no SINE ou na Carteira de Trabalho Digital e vagas de Jovem Aprendiz (14 a 24 anos).</p></div>
+<div class="sub-box"><h4>Estudo <span>GRATUITO</span></h4><p>Institutos Federais oferecem cursos técnicos. Quem não terminou a escola pode fazer a EJA ou o Encceja.</p></div>
+</div></article>
+<article class="guide-card full-span" data-keywords="passaporte viagem transito multas ipva licenciamento crlv"><canvas class="br-cena" data-c="pas" aria-hidden="true" style="aspect-ratio:320/110;width:100%"></canvas>
+<div class="card-top"><div class="card-title-group"><h3 class="card-title">Passaporte e trânsito</h3></div><span class="badge">Serviços</span></div>
+<p class="card-desc">Resolva pelos canais oficiais e desconfie de intermediários e boletos recebidos por mensagem.</p><div class="sub-grid"><div class="sub-box"><h4>Passaporte <span>POLÍCIA FEDERAL</span></h4><p>Preencha o pedido no site da PF, pague a taxa, agende e leve os documentos.</p></div>
+<div class="sub-box"><h4>Veículo <span>DETRAN</span></h4><p>Consulte multas no app CNH do Brasil ou no Detran do seu estado. IPVA e licenciamento são anuais, com calendário estadual.</p></div>
+</div></article>
+
+
+      </div>
+
+      <div class="empty-state" id="empty-br">
+        Nenhum tópico encontrado no Guia do Brasileiro para essa busca.
+      </div>
+    </section>
+
+    <section id="panel-estudante" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-est">
+      <div class="section-header">
+        <h2 class="section-title">Guia do <em>Estudante</em></h2>
+        <span class="section-count" id="count-est">5 módulos</span>
+      </div>
+
+      <div class="student-strip">
+        <div>
+          <h3>Seu caminho do Ensino Médio à <em>faculdade ou concurso</em></h3>
+          <p>Entenda sem enrolação como funcionam o ENEM, os vestibulares de <strong class="uf-bind" data-field="nome">Rio de Janeiro</strong>, os tipos de diploma e como pedir isenção de taxas.</p>
+        </div>
+        <div class="student-svg-wrap" aria-hidden="true">
+          <svg viewBox="0 0 260 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="130" cy="146" rx="92" ry="12" fill="#22312c"/>
+            <g class="anim-float-delay">
+              <rect x="24" y="118" width="48" height="11" rx="3" fill="#40916c"/>
+              <rect x="28" y="106" width="42" height="11" rx="3" fill="#e9c46a" opacity="0.82"/>
+              <rect x="22" y="94" width="44" height="11" rx="3" fill="#52b788"/>
+            </g>
+            <g class="anim-breathe">
+              <path d="M98 112 C98 92 114 84 134 84 C154 84 168 94 168 112 L168 140 L98 140 Z" fill="#2d6a4f"/>
+              <circle cx="132" cy="60" r="23" fill="#d9a07d"/>
+              <path d="M109 58 C108 36 126 30 140 32 C152 34 157 44 155 58 C149 48 136 45 125 46 C117 47 112 52 109 58 Z" fill="#1b2623"/>
+              <circle cx="124" cy="61" r="6" stroke="#f1f5f3" stroke-width="1.6" fill="none"/>
+              <circle cx="141" cy="61" r="6" stroke="#f1f5f3" stroke-width="1.6" fill="none"/>
+              <line x1="130" y1="61" x2="135" y2="61" stroke="#f1f5f3" stroke-width="1.6"/>
+              <g class="anim-blink">
+                <circle cx="124" cy="61" r="1.9" fill="#16201d"/>
+                <circle cx="141" cy="61" r="1.9" fill="#16201d"/>
+              </g>
+              <path d="M128 71 Q133 74 138 71" stroke="#8c5a3c" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+            </g>
+            <g class="anim-float">
+              <path d="M148 106 L216 106 L224 138 L140 138 Z" fill="#16201d" stroke="#52b788" stroke-width="1.6"/>
+              <circle cx="182" cy="122" r="5" fill="#52b788" opacity="0.6" class="anim-pulse"/>
+              <rect x="132" y="138" width="98" height="6" rx="3" fill="#2a3d36"/>
+            </g>
+            <g class="anim-float">
+              <circle cx="186" cy="46" r="13" fill="#e9c46a" opacity="0.2"/>
+              <circle cx="186" cy="46" r="6" fill="#e9c46a"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="grid-est">
+        <article class="guide-card full-span" data-keywords="enem sisu prouni fies bolsa universidade publica financiamento isencao taxa cadunico escola publica redacao"><svg class="br-cena" viewBox="0 0 320 110" role="img" aria-label="Estudante correndo para o portão do ENEM"><rect x="0" y="0" width="320" height="110" rx="0" fill="#ffe5b4" class=""/><rect x="0" y="92" width="320" height="18" rx="0" fill="#777" class=""/><circle cx="286" cy="24" r="13" fill="#ffd23f" class="pl"/><rect x="170" y="32" width="130" height="60" rx="0" fill="#e9d8a6" class=""/><text x="235" y="46" fill="#5a3e1b" font-size="9" font-weight="700" text-anchor="middle" font-family="sans-serif">LOCAL DE PROVA</text><rect x="205" y="54" width="60" height="38" rx="0" fill="#333" class=""/><g class="gt"><rect x="206" y="54" width="3" height="38" rx="0" fill="#adb5bd" class=""/><rect x="215" y="54" width="3" height="38" rx="0" fill="#adb5bd" class=""/><rect x="224" y="54" width="3" height="38" rx="0" fill="#adb5bd" class=""/><rect x="233" y="54" width="3" height="38" rx="0" fill="#adb5bd" class=""/><rect x="242" y="54" width="3" height="38" rx="0" fill="#adb5bd" class=""/><rect x="251" y="54" width="3" height="38" rx="0" fill="#adb5bd" class=""/><rect x="260" y="54" width="3" height="38" rx="0" fill="#adb5bd" class=""/></g><g class="run"><g transform="translate(70 102) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#4361ee" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#5c3a21" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -28L18 -40" fill="none" stroke="#5c3a21" stroke-width="4" stroke-linecap="round" class="wv"/><circle cx="0" cy="-39" r="8" fill="#5c3a21" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g><path d="M30 70h18M24 82h20" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round" class=""/></g></svg>
+          <div class="card-top">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <h3 class="card-title">ENEM: as três portas para a faculdade</h3>
+            </div>
+            <span class="badge">Prova anual</span>
+          </div>
+          <p class="card-desc">Quem concluiu todo o Ensino Médio em escola pública ou está inscrito no CadÚnico pode pedir <strong>isenção da taxa</strong> no prazo do edital.</p>
+
+          <div class="sub-grid">
+            <div class="sub-box">
+              <h4>SiSU <span>PÚBLICAS</span></h4>
+              <p>Vagas <strong>100% gratuitas</strong> em universidades federais e estaduais usando sua nota do ENEM (não pode zerar a redação).</p>
+            </div>
+            <div class="sub-box">
+              <h4>ProUni <span>BOLSAS</span></h4>
+              <p>Bolsas de <strong>100% ou 50%</strong> em faculdades particulares para estudantes que atendem aos critérios de renda e escolaridade.</p>
+            </div>
+            <div class="sub-box">
+              <h4>FIES <span>FINANCIAMENTO</span></h4>
+              <p>Financiamento das mensalidades com juros reduzidos. Você começa a pagar principalmente depois de concluir o curso.</p>
+            </div>
+          </div>
+
+          <div class="checklist">
+            <span class="checklist-title">Checklist ENEM</span>
+            <label class="check-item"><input type="checkbox" data-check-id="est-enem-isencao"><span>Anotei o período de pedido de isenção da taxa do ENEM</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="est-enem-inscricao"><span>Confirmei minha inscrição no Portal do Participante</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="est-enem-redacao"><span>Pratiquei pelo menos 1 redação no modelo dissertativo-argumentativo</span></label>
+          </div>
+        </article>
+
+        <article class="guide-card" data-keywords="vestibular estadual prova propria universidade publica ead"><svg class="br-cena" viewBox="0 0 320 110" role="img" aria-label="Campus universitário com o Cristo Redentor ao fundo"><rect x="0" y="0" width="320" height="110" rx="0" fill="#ade8f4" class=""/><rect x="0" y="92" width="320" height="18" rx="0" fill="#80b918" class=""/><g class="dr"><circle cx="40" cy="24" r="9" fill="#fff" class=""/><circle cx="52" cy="21" r="12" fill="#fff" class=""/><circle cx="65" cy="25" r="8" fill="#fff" class=""/></g><path d="M180 92Q235 10 300 92Z" fill="#2d6a4f" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M240 46V24M228 30H252" fill="none" stroke="#f1f1f1" stroke-width="4" stroke-linecap="round" class=""/><rect x="40" y="48" width="100" height="44" rx="0" fill="#f7ede2" class=""/><path d="M36 48L90 28L144 48Z" fill="#bc6c25" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><rect x="50" y="56" width="8" height="36" rx="0" fill="#ddb892" class=""/><rect x="68" y="56" width="8" height="36" rx="0" fill="#ddb892" class=""/><rect x="86" y="56" width="8" height="36" rx="0" fill="#ddb892" class=""/><rect x="104" y="56" width="8" height="36" rx="0" fill="#ddb892" class=""/><rect x="122" y="56" width="8" height="36" rx="0" fill="#ddb892" class=""/><g transform="translate(165 104) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#f72585" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#e0ac69" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -27L19 -22" fill="none" stroke="#e0ac69" stroke-width="4" stroke-linecap="round" class=""/><circle cx="0" cy="-39" r="8" fill="#e0ac69" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g><g transform="translate(195 104) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#ffd60a" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#8d5524" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -28L18 -40" fill="none" stroke="#8d5524" stroke-width="4" stroke-linecap="round" class="wv"/><circle cx="0" cy="-39" r="8" fill="#8d5524" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g></svg>
+          <div class="card-top">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              </div>
+              <h3 class="card-title">Vestibulares em <span class="uf-bind" data-field="nome">Rio de Janeiro</span></h3>
+            </div>
+            <span class="badge uf-bind" data-field="uf">RJ</span>
+          </div>
+          <p class="card-desc">Além do ENEM, muitas universidades públicas realizam seleção própria:</p>
+          <ul class="step-list">
+            <li><strong>Destaques no seu estado:</strong> <span class="uf-bind" data-field="vestibulares">UERJ, CEDERJ (EAD gratuito), UFRJ, UFF, UNIRIO (via SiSU)</span>.</li>
+            <li><strong>Dica prática:</strong> Fazer o ENEM e o vestibular estadual no mesmo ano dobra suas oportunidades de aprovação.</li>
+          </ul>
+          <div class="checklist">
+            <span class="checklist-title">Checklist vestibular</span>
+            <label class="check-item"><input type="checkbox" data-check-id="est-vest-edital"><span>Conferi o calendário dos vestibulares do meu estado</span></label>
+          </div>
+        </article>
+        
+        <article class="guide-card" data-keywords="faculdade ensino superior bacharelado licenciatura tecnologo diploma mec"><svg class="br-cena" viewBox="0 0 320 110" role="img" aria-label="Formatura com capelos no ar"><rect x="0" y="0" width="320" height="110" rx="0" fill="#3d348b" class=""/><rect x="0" y="92" width="320" height="18" rx="0" fill="#5c4d7d" class=""/><g class="cap"><path d="M55 24l16 -7l16 7l-16 7Z" fill="#111" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M71 24q14 2 13 14" fill="none" stroke="#ffd60a" stroke-width="2" stroke-linecap="round" class=""/></g><g class="cap"><path d="M145 12l16 -7l16 7l-16 7Z" fill="#111" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M161 12q14 2 13 14" fill="none" stroke="#ffd60a" stroke-width="2" stroke-linecap="round" class=""/></g><g class="cap"><path d="M235 26l16 -7l16 7l-16 7Z" fill="#111" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M251 26q14 2 13 14" fill="none" stroke="#ffd60a" stroke-width="2" stroke-linecap="round" class=""/></g><g transform="translate(75 104) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#14213d" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#8d5524" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -28L18 -40" fill="none" stroke="#8d5524" stroke-width="4" stroke-linecap="round" class="wv"/><circle cx="0" cy="-39" r="8" fill="#8d5524" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g><g transform="translate(160 104) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#000" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#c68642" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -28L18 -40" fill="none" stroke="#c68642" stroke-width="4" stroke-linecap="round" class="wv"/><circle cx="0" cy="-39" r="8" fill="#c68642" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g><g transform="translate(245 104) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#22223b" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#f1c27d" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -28L18 -40" fill="none" stroke="#f1c27d" stroke-width="4" stroke-linecap="round" class="wv"/><circle cx="0" cy="-39" r="8" fill="#f1c27d" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g></svg>
+          <div class="card-top">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              </div>
+              <h3 class="card-title">Tipos de diploma superior</h3>
+            </div>
+            <span class="badge">Carreira</span>
+          </div>
+          <ul class="step-list">
+            <li><strong>Bacharelado (4 a 6 anos):</strong> Formação ampla (Direito, Medicina, Engenharia, Administração).</li>
+            <li><strong>Licenciatura (3 a 4 anos):</strong> Forma professores para atuar em escolas (Letras, História, Matemática).</li>
+            <li><strong>Tecnólogo (2 a 3 anos):</strong> Formação rápida e prática focada no mercado (ADS, Logística, Marketing).</li>
+          </ul>
+          <div class="checklist">
+            <span class="checklist-title">Checklist carreira</span>
+            <label class="check-item"><input type="checkbox" data-check-id="est-fac-mec"><span>Pesquisei se o curso é reconhecido no portal e-MEC</span></label>
+          </div>
+        </article>
+
+        <article class="guide-card full-span" data-keywords="materias provas enem linguagens humanas natureza matematica redacao vestibular obras literarias segunda fase concurso publico portugues raciocinio logico informatica direito constitucional administrativo"><svg class="br-cena" viewBox="0 0 320 110" role="img" aria-label="Quarto de estudo à noite com ventilador ligado"><rect x="0" y="0" width="320" height="110" rx="0" fill="#22333b" class=""/><rect x="0" y="92" width="320" height="18" rx="0" fill="#5e503f" class=""/><rect x="20" y="12" width="70" height="44" rx="0" fill="#0b132b" class=""/><circle cx="68" cy="27" r="9" fill="#f1faee" class="pl"/><path d="M270 92V55" fill="none" stroke="#aaa" stroke-width="3" stroke-linecap="round" class=""/><g transform="translate(270 42)"><g class="sp"><path d="M0 0L0 -17M0 0L15 9M0 0L-15 9" fill="none" stroke="#90e0ef" stroke-width="8" stroke-linecap="round" class=""/></g></g><g transform="translate(145 96) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#2ec4b6" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#c68642" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -27L19 -22" fill="none" stroke="#c68642" stroke-width="4" stroke-linecap="round" class=""/><circle cx="0" cy="-39" r="8" fill="#c68642" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g><rect x="125" y="72" width="100" height="7" rx="0" fill="#a47148" class=""/><path d="M135 79v13M215 79v13" fill="none" stroke="#a47148" stroke-width="5" stroke-linecap="round" class=""/><rect x="165" y="65" width="30" height="7" rx="0" fill="#fff" class=""/><path d="M205 72V52l-12 -5" fill="none" stroke="#ddd" stroke-width="3" stroke-linecap="round" class=""/><path d="M186 46l14 0l-4 20h-28Z" fill="#ffe08a" stroke="none" stroke-width="3" stroke-linecap="round" class="bk"/></svg>
+          <div class="card-top">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </div>
+              <h3 class="card-title">O que cai em cada prova: matérias do ENEM, Vestibulares e Concursos</h3>
+            </div>
+            <span class="badge">Raio-X de Estudos</span>
+          </div>
+          <p class="card-desc">Saber exatamente quais matérias são cobradas evita estudar no escuro e ajuda você a priorizar o que mais pesa na nota.</p>
+
+          <div class="sub-grid">
+            <div class="sub-box">
+              <h4>ENEM — Dia 1 <span>180 QUESTÕES + RED.</span></h4>
+              <p><strong>• Linguagens (45 questões):</strong> Interpretação de texto, Literatura, Língua Estrangeira (Inglês ou Espanhol), Artes, Educação Física e Tecnologias.<br><strong>• Ciências Humanas (45 questões):</strong> História, Geografia, Filosofia e Sociologia.<br><strong>• Redação (nota 0 a 1000):</strong> Texto dissertativo-argumentativo com proposta de intervenção.</p>
+            </div>
+
+            <div class="sub-box">
+              <h4>ENEM — Dia 2 <span>EXATAS &amp; NATUREZA</span></h4>
+              <p><strong>• Ciências da Natureza (45 questões):</strong> Biologia (ecologia, genética, citologia), Física (mecânica, eletricidade, óptica) e Química (orgânica, estequiometria, soluções).<br><strong>• Matemática (45 questões):</strong> Matemática básica (razão, proporção, porcentagem, regra de três), estatística, gráficos, funções e geometria.</p>
+            </div>
+
+            <div class="sub-box">
+              <h4>Vestibulares Tradicionais <span>PROVA PRÓPRIA</span></h4>
+              <p>Costumam cobrar as mesmas matérias do Ensino Médio, mas com <strong>maior profundidade técnica</strong> e foco em:<br>• <strong>Leituras obrigatórias</strong> (livros específicos listados no edital da UERJ, Fuvest, Unicamp etc.).<br>• <strong>2ª fase discursiva</strong> com questões abertas específicas para o curso escolhido (ex.: Física e Matemática para Engenharias; Biologia e Química para Medicina).</p>
+            </div>
+
+            <div class="sub-box">
+              <h4>Concursos Públicos <span>NÍVEL MÉDIO/SUP.</span></h4>
+              <p><strong>Tronco comum (cai em quase todos):</strong> Língua Portuguesa (interpretação e gramática), Raciocínio Lógico / Matemática e Informática Básica.<br><strong>Áreas específicas / tribunais / prefeituras:</strong> Direito Constitucional (art. 5º e organização do Estado), Direito Administrativo, Ética no Serviço Público e <strong>Legislação específica</strong> do órgão (regimento/estatuto).</p>
+            </div>
+          </div>
+
+          <div class="checklist">
+            <span class="checklist-title">Checklist de matérias</span>
+            <label class="check-item"><input type="checkbox" data-check-id="est-mat-enem"><span>Separei as matérias de maior peso para o curso ou prova que eu quero</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="est-mat-obras"><span>Conferi se o meu vestibular exige leitura de livros obrigatórios</span></label>
+          </div>
+        </article>
+
+        <article class="guide-card full-span" data-keywords="concurso publico estabilidade edital nivel medio superior isencao taxa cadunico rotina estudos"><svg class="br-cena" viewBox="0 0 320 110" role="img" aria-label="Concurseira na biblioteca com café e relógio"><rect x="0" y="0" width="320" height="110" rx="0" fill="#f2e8cf" class=""/><rect x="0" y="92" width="320" height="18" rx="0" fill="#a98467" class=""/><rect x="20" y="24" width="8" height="26" rx="0" fill="#bc4749" class=""/><rect x="31" y="24" width="8" height="26" rx="0" fill="#386641" class=""/><rect x="42" y="24" width="8" height="26" rx="0" fill="#1d3557" class=""/><rect x="53" y="24" width="8" height="26" rx="0" fill="#e9c46a" class=""/><rect x="64" y="24" width="8" height="26" rx="0" fill="#bc4749" class=""/><rect x="75" y="24" width="8" height="26" rx="0" fill="#386641" class=""/><rect x="86" y="24" width="8" height="26" rx="0" fill="#1d3557" class=""/><rect x="97" y="24" width="8" height="26" rx="0" fill="#e9c46a" class=""/><rect x="108" y="24" width="8" height="26" rx="0" fill="#bc4749" class=""/><rect x="20" y="58" width="8" height="26" rx="0" fill="#bc4749" class=""/><rect x="31" y="58" width="8" height="26" rx="0" fill="#386641" class=""/><rect x="42" y="58" width="8" height="26" rx="0" fill="#1d3557" class=""/><rect x="53" y="58" width="8" height="26" rx="0" fill="#e9c46a" class=""/><rect x="64" y="58" width="8" height="26" rx="0" fill="#bc4749" class=""/><rect x="75" y="58" width="8" height="26" rx="0" fill="#386641" class=""/><rect x="86" y="58" width="8" height="26" rx="0" fill="#1d3557" class=""/><rect x="97" y="58" width="8" height="26" rx="0" fill="#e9c46a" class=""/><rect x="108" y="58" width="8" height="26" rx="0" fill="#bc4749" class=""/><rect x="15" y="50" width="110" height="4" rx="0" fill="#6f4e37" class=""/><circle cx="270" cy="30" r="18" fill="#fff" class=""/><path d="M270 30V18" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" class="tk"/><g transform="translate(180 96) scale(1)"><g class="br"><path d="M-4 -12V0M4 -12V0" fill="none" stroke="#27496d" stroke-width="5" stroke-linecap="round" class=""/><rect x="-9" y="-31" width="18" height="21" rx="6" fill="#9d4edd" class=""/><path d="M-9 -28L-14 -14" fill="none" stroke="#5c3a21" stroke-width="4" stroke-linecap="round" class=""/><path d="M9 -27L19 -22" fill="none" stroke="#5c3a21" stroke-width="4" stroke-linecap="round" class=""/><circle cx="0" cy="-39" r="8" fill="#5c3a21" class=""/><path d="M-8 -40Q-7 -50 2 -48Q9 -47 8 -40Q2 -45 -8 -40Z" fill="#231a16" stroke="none" stroke-width="3" stroke-linecap="round" class=""/><path d="M-3 -36Q0 -33 3 -36" fill="none" stroke="#3a1f14" stroke-width="1.2" stroke-linecap="round" class=""/></g></g><rect x="160" y="72" width="100" height="7" rx="0" fill="#6f4e37" class=""/><rect x="225" y="60" width="13" height="12" rx="2" fill="#fff" class=""/><path d="M229 56q-4 -5 1 -9" fill="none" stroke="#999" stroke-width="2" stroke-linecap="round" class="br"/></svg>
+          <div class="card-top">
+            <div class="card-title-group">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+              </div>
+              <h3 class="card-title">Concurso Público &amp; Rotina de Estudos</h3>
+            </div>
+            <span class="badge warm">Estabilidade</span>
+          </div>
+          <div class="sub-grid">
+            <div class="sub-box">
+              <h4>Como ler o edital</h4>
+              <p>Confira primeiro: escolaridade exigida (Médio ou Superior), salário, data da prova, pedido de isenção e conteúdo programático.</p>
+            </div>
+            <div class="sub-box">
+              <h4>Isenção de taxa</h4>
+              <p>Inscritos no CadÚnico e doadores de medula óssea (além de regras estaduais para doadores de sangue) têm direito à gratuidade.</p>
+            </div>
+            <div class="sub-box">
+              <h4>Método que funciona</h4>
+              <p>1h30 todos os dias rende mais que 8h só no fim de semana. Resolva provas antigas e revise em ciclos de 1, 7 e 30 dias.</p>
+            </div>
+          </div>
+          <div class="checklist">
+            <span class="checklist-title">Checklist concurso &amp; rotina</span>
+            <label class="check-item"><input type="checkbox" data-check-id="est-conc-edital"><span>Li um edital completo para entender as etapas da seleção</span></label>
+            <label class="check-item"><input type="checkbox" data-check-id="est-rot-pdf"><span>Organizei uma pasta com meus documentos em PDF para matrícula ou posse</span></label>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="empty-state" id="empty-est">
+        Nenhum tópico encontrado no Guia do Estudante para essa busca.
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-note">
+        Seus dados permanecem no seu aparelho: o estado escolhido e o checklist são salvos localmente via <code>localStorage</code>.
+      </p>
+      <div class="footer-actions">
+        <button type="button" class="btn-ghost" id="btn-copy-link">Copiar link</button>
+        <button type="button" class="btn-ghost danger" id="btn-reset-progress">Resetar checklist</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h3 id="modal-title">Resetar checklist pessoal?</h3>
+      <p>Isso vai desmarcar todos os itens salvos no seu navegador. Essa ação não pode ser desfeita.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="modal-cancel">Cancelar</button>
+        <button type="button" class="btn-ghost danger" id="modal-confirm">Sim, resetar</button>
+      </div>
+    </div>
+    <p style="text-align:center; font-size:0.5rem; opacity:0.75; margin:24px 0;">
+      © 2026 - An Ghost Industrie. Todos os direitos reservados.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      const CHECK_KEY = 'guia_br_clean_checklist_v1';
+      const UF_KEY = 'guia_br_clean_uf_v1';
+
+      const UF_DATA = {
+        AC: { nome: 'Acre', rg: 'Instituto de Identificação / Polícia Civil AC', detran: 'Detran-AC', delegacia: 'Delegacia Virtual AC', defensoria: 'Defensoria Pública do Acre (DPE-AC)', vestibulares: 'UFAC (SiSU), IFAC' },
+        AL: { nome: 'Alagoas', rg: 'Instituto de Identificação AL', detran: 'Detran-AL', delegacia: 'Delegacia Interativa AL', defensoria: 'Defensoria Pública de Alagoas (DPE-AL)', vestibulares: 'UFAL (SiSU), UNCISAL, UNEAL' },
+        AP: { nome: 'Amapá', rg: 'Politec-AP', detran: 'Detran-AP', delegacia: 'Delegacia Virtual AP', defensoria: 'Defensoria Pública do Amapá (DPE-AP)', vestibulares: 'UNIFAP, UEAP' },
+        AM: { nome: 'Amazonas', rg: 'Polícia Civil AM / PAC', detran: 'Detran-AM', delegacia: 'Delegacia Interativa AM', defensoria: 'Defensoria Pública do Amazonas (DPE-AM)', vestibulares: 'UFAM (PSC), UEA (SIS/Macro)' },
+        BA: { nome: 'Bahia', rg: 'SAC / DPT-BA', detran: 'Detran-BA', delegacia: 'Delegacia Virtual BA', defensoria: 'Defensoria Pública da Bahia (DPE-BA)', vestibulares: 'UFBA (SiSU), UNEB, UEFS, UESC' },
+        CE: { nome: 'Ceará', rg: 'Pefoce / Vapt Vupt CE', detran: 'Detran-CE', delegacia: 'Delegacia Eletrônica CE', defensoria: 'Defensoria Pública do Ceará (DPCE)', vestibulares: 'UFC (SiSU), UECE, URCA, UVA' },
+        DF: { nome: 'Distrito Federal', rg: 'Polícia Civil DF (PCDF)', detran: 'Detran-DF', delegacia: 'Delegacia Eletrônica PCDF', defensoria: 'Defensoria Pública do DF (DPDF)', vestibulares: 'UnB (PAS/Vestibular/ENEM), IFB' },
+        ES: { nome: 'Espírito Santo', rg: 'Polícia Civil ES / Faça Fácil', detran: 'Detran-ES', delegacia: 'Delegacia Online ES', defensoria: 'Defensoria Pública do ES (DPES)', vestibulares: 'UFES (SiSU), IFES' },
+        GO: { nome: 'Goiás', rg: 'Polícia Civil GO / Vapt Vupt', detran: 'Detran-GO', delegacia: 'Delegacia Virtual GO', defensoria: 'Defensoria Pública de Goiás (DPE-GO)', vestibulares: 'UFG (SiSU), UEG, IFG' },
+        MA: { nome: 'Maranhão', rg: 'Viva / Procon-MA', detran: 'Detran-MA', delegacia: 'Delegacia Virtual MA', defensoria: 'Defensoria Pública do MA (DPE-MA)', vestibulares: 'UFMA (SiSU), UEMA (PAES)' },
+        MT: { nome: 'Mato Grosso', rg: 'Politec-MT / Ganha Tempo', detran: 'Detran-MT', delegacia: 'Delegacia Virtual MT', defensoria: 'Defensoria Pública de MT (DPE-MT)', vestibulares: 'UFMT (SiSU), UNEMAT' },
+        MS: { nome: 'Mato Grosso do Sul', rg: 'Sejusp / Polícia Científica MS', detran: 'Detran-MS', delegacia: 'Delegacia Virtual MS', defensoria: 'Defensoria Pública de MS (DPE-MS)', vestibulares: 'UFMS (Vestibular/PASSE), UEMS' },
+        MG: { nome: 'Minas Gerais', rg: 'Polícia Civil MG / UAI', detran: 'Detran-MG', delegacia: 'Delegacia Virtual MG', defensoria: 'Defensoria Pública de MG (DPMG)', vestibulares: 'UFMG (SiSU), UEMG, UNIMONTES, UFV' },
+        PA: { nome: 'Pará', rg: 'Polícia Civil PA / Estação Cidadania', detran: 'Detran-PA', delegacia: 'Delegacia Virtual PA', defensoria: 'Defensoria Pública do Pará (DPE-PA)', vestibulares: 'UFPA (PS/SiSU), UEPA (Prosel)' },
+        PB: { nome: 'Paraíba', rg: 'IPC / Casa da Cidadania PB', detran: 'Detran-PB', delegacia: 'Delegacia Online PB', defensoria: 'Defensoria Pública da Paraíba (DPE-PB)', vestibulares: 'UFPB (SiSU), UEPB, IFPB' },
+        PR: { nome: 'Paraná', rg: 'Polícia Civil PR / Poupatempo', detran: 'Detran-PR', delegacia: 'Delegacia Eletrônica PR', defensoria: 'Defensoria Pública do PR (DPE-PR)', vestibulares: 'UFPR, UEL, UEM, UEPG, UNICENTRO' },
+        PE: { nome: 'Pernambuco', rg: 'IITB / Expresso Cidadão PE', detran: 'Detran-PE', delegacia: 'Delegacia pela Internet PE', defensoria: 'Defensoria Pública de PE (DPE-PE)', vestibulares: 'UFPE (SiSU), UPE (SSA), UFRPE' },
+        PI: { nome: 'Piauí', rg: 'SSP-PI / Instituto de Identificação', detran: 'Detran-PI', delegacia: 'Delegacia Virtual PI', defensoria: 'Defensoria Pública do Piauí (DPE-PI)', vestibulares: 'UFPI (SiSU), UESPI' },
+        RJ: { nome: 'Rio de Janeiro', rg: 'Detran-RJ', detran: 'Detran-RJ', delegacia: 'Delegacia Online RJ', defensoria: 'Defensoria Pública do Rio de Janeiro (DPRJ)', vestibulares: 'UERJ, CEDERJ (EAD gratuito), UFRJ, UFF, UNIRIO' },
+        RN: { nome: 'Rio Grande do Norte', rg: 'ITEP-RN / Central do Cidadão', detran: 'Detran-RN', delegacia: 'Delegacia Virtual RN', defensoria: 'Defensoria Pública do RN (DPE-RN)', vestibulares: 'UFRN (SiSU), UERN, IFRN' },
+        RS: { nome: 'Rio Grande do Sul', rg: 'IGP-RS / TudoFácil', detran: 'Detran-RS', delegacia: 'Delegacia Online RS', defensoria: 'Defensoria Pública do RS (DPE-RS)', vestibulares: 'UFRGS, UFSM, UFPel, UERGS' },
+        RO: { nome: 'Rondônia', rg: 'Politec-RO / Tudo Aqui', detran: 'Detran-RO', delegacia: 'Delegacia Virtual RO', defensoria: 'Defensoria Pública de Rondônia (DPE-RO)', vestibulares: 'UNIR (SiSU), IFRO' },
+        RR: { nome: 'Roraima', rg: 'Polícia Civil RR', detran: 'Detran-RR', delegacia: 'Delegacia Virtual RR', defensoria: 'Defensoria Pública de Roraima (DPE-RR)', vestibulares: 'UFRR, UERR, IFRR' },
+        SC: { nome: 'Santa Catarina', rg: 'Polícia Científica SC', detran: 'Detran-SC', delegacia: 'Delegacia Virtual SC', defensoria: 'Defensoria Pública de SC (DPE-SC)', vestibulares: 'UFSC, UDESC, ACAFE' },
+        SP: { nome: 'São Paulo', rg: 'Poupatempo / IIRGD-SP', detran: 'Detran-SP', delegacia: 'Delegacia Eletrônica SP', defensoria: 'Defensoria Pública de SP (DPE-SP)', vestibulares: 'Fuvest (USP), Unicamp, Unesp, Univesp' },
+        SE: { nome: 'Sergipe', rg: 'SSP-SE / CEAC', detran: 'Detran-SE', delegacia: 'Delegacia Virtual SE', defensoria: 'Defensoria Pública de Sergipe (DPE-SE)', vestibulares: 'UFS (SiSU), IFS' },
+        TO: { nome: 'Tocantins', rg: 'SSP-TO / É Pra Já', detran: 'Detran-TO', delegacia: 'Delegacia Virtual TO', defensoria: 'Defensoria Pública do Tocantins (DPE-TO)', vestibulares: 'UFT, Unitins, IFTO' }
+      };
+
+      const ufSelect = document.getElementById('uf-select');
+      const heroUfName = document.getElementById('hero-uf-name');
+      const bannerUfCode = document.getElementById('banner-uf-code');
+      const bannerUfName = document.getElementById('banner-uf-name');
+      const bannerUfSummary = document.getElementById('banner-uf-summary');
+
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const panels = {
+        brasileiro: document.getElementById('panel-brasileiro'),
+        estudante: document.getElementById('panel-estudante')
+      };
+
+      const searchInput = document.getElementById('search-input');
+      const searchClear = document.getElementById('search-clear');
+      const checkboxes = document.querySelectorAll('input[type="checkbox"][data-check-id]');
+      const progressText = document.getElementById('progress-text');
+      const progressFill = document.getElementById('progress-fill');
+
+      const toast = document.getElementById('toast');
+      const btnCopyLink = document.getElementById('btn-copy-link');
+      const btnReset = document.getElementById('btn-reset-progress');
+      const modal = document.getElementById('confirm-modal');
+      const modalCancel = document.getElementById('modal-cancel');
+      const modalConfirm = document.getElementById('modal-confirm');
+
+      let activeTab = 'brasileiro';
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+
+      Object.keys(UF_DATA).sort().forEach((uf) => {
+        const opt = document.createElement('option');
+        opt.value = uf;
+        opt.textContent = `${uf} — ${UF_DATA[uf].nome}`;
+        ufSelect.appendChild(opt);
+      });
+
+      function applyState(uf, animate = true) {
+        const code = UF_DATA[uf] ? uf : 'RJ';
+        const info = UF_DATA[code];
+        ufSelect.value = code;
+
+        try { localStorage.setItem(UF_KEY, code); } catch (_) {}
+
+        heroUfName.textContent = `${info.nome} (${code})`;
+        bannerUfCode.textContent = code;
+        bannerUfName.textContent = info.nome;
+        bannerUfSummary.textContent = `${info.rg} • ${info.delegacia} • ${info.vestibulares.split(',')[0]}`;
+
+        document.querySelectorAll('.uf-bind').forEach((el) => {
+          const field = el.dataset.field;
+          el.textContent = field === 'uf' ? code : (info[field] || '');
+          if (animate) {
+            el.classList.remove('uf-flash');
+            void el.offsetWidth;
+            el.classList.add('uf-flash');
+          }
+        });
+      }
+
+      ufSelect.addEventListener('change', (e) => {
+        applyState(e.target.value, true);
+        showToast(`Guia atualizado para ${UF_DATA[e.target.value].nome} (${e.target.value}).`);
+      });
+
+      let initialUf = 'RJ';
+      try {
+        const savedUf = localStorage.getItem(UF_KEY);
+        if (savedUf && UF_DATA[savedUf]) initialUf = savedUf;
+      } catch (_) {}
+      applyState(initialUf, false);
+
+      function switchTab(tab) {
+        if (!panels[tab]) return;
+        activeTab = tab;
+        tabBtns.forEach((btn) => {
+          const isActive = btn.dataset.tab === tab;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', String(isActive));
+        });
+        Object.keys(panels).forEach((k) => {
+          panels[k].classList.toggle('active', k === tab);
+        });
+        applySearchFilter();
+      }
+
+      tabBtns.forEach((btn) => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+      function applySearchFilter() {
+        const q = searchInput.value.trim().toLowerCase();
+        searchClear.classList.toggle('visible', q.length > 0);
+
+        const grid = document.getElementById(activeTab === 'brasileiro' ? 'grid-br' : 'grid-est');
+        const emptyEl = document.getElementById(activeTab === 'brasileiro' ? 'empty-br' : 'empty-est');
+        const countEl = document.getElementById(activeTab === 'brasileiro' ? 'count-br' : 'count-est');
+
+        const cards = grid.querySelectorAll('.guide-card');
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const hay = (card.textContent + ' ' + (card.dataset.keywords || '')).toLowerCase();
+          const show = !q || hay.includes(q);
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+
+        emptyEl.classList.toggle('visible', visible === 0);
+        countEl.textContent = q
+          ? `${visible} de ${cards.length} módulos encontrados`
+          : `${cards.length} módulos`;
+      }
+
+      searchInput.addEventListener('input', applySearchFilter);
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        applySearchFilter();
+        searchInput.focus();
+      });
+
+      function loadChecks() {
+        try {
+          const raw = localStorage.getItem(CHECK_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (_) { return {}; }
+      }
+
+      function saveChecks(state) {
+        try { localStorage.setItem(CHECK_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      function updateProgress() {
+        let done = 0;
+        const total = checkboxes.length;
+        checkboxes.forEach((cb) => {
+          const label = cb.closest('.check-item');
+          if (cb.checked) {
+            done++;
+            label.classList.add('done');
+          } else {
+            label.classList.remove('done');
+          }
+        });
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        progressText.textContent = `${done} / ${total} (${pct}%)`;
+        progressFill.style.width = `${pct}%`;
+      }
+
+      const savedChecks = loadChecks();
+      checkboxes.forEach((cb) => {
+        if (savedChecks[cb.dataset.checkId]) cb.checked = true;
+        cb.addEventListener('change', () => {
+          const next = loadChecks();
+          next[cb.dataset.checkId] = cb.checked;
+          saveChecks(next);
+          updateProgress();
+        });
+      });
+      updateProgress();
+
+      btnCopyLink.addEventListener('click', () => {
+        const text = window.location.href.startsWith('http')
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast('Link copiado para a área de transferência!');
+        } catch (_) {
+          showToast('Não foi possível copiar automaticamente.');
+        }
+        document.body.removeChild(temp);
+      });
+
+      btnReset.addEventListener('click', () => modal.classList.add('open'));
+      modalCancel.addEventListener('click', () => modal.classList.remove('open'));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('open');
+      });
+      modalConfirm.addEventListener('click', () => {
+        checkboxes.forEach((cb) => { cb.checked = false; });
+        saveChecks({});
+        updateProgress();
+        modal.classList.remove('open');
+        showToast('Checklist resetado.');
+      });
+
+      applySearchFilter();
+    })();
+  </script>
+<script>(()=>{const D={"AC": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M15 48H105M60 48V8M60 8L25 48M60 8L95 48\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M10 55q8 -5 16 0t16 0t16 0t16 0t16 0t16 0\" stroke=\"#74c69d\"/></svg>", "AL": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M35 45q6 -18 0 -30M35 15q-14 -6 -20 6M35 15q14 -9 22 5M35 15q-2 -12 -14 -10M10 52q8 -5 16 0t16 0t16 0t16 0t16 0t16 0\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M75 42V10l18 28ZM66 42h34l-6 6h-22Z\" stroke=\"#74c69d\"/></svg>", "AP": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M52 52V18h16v34M10 52H110\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M54 11a6 6 0 1 0 12 0a6 6 0 1 0 -12 0\" stroke=\"#74c69d\"/></svg>", "AM": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M30 52V30h60v22M20 52h80M38 52V38M54 52V38M70 52V38M84 52V38\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M42 30q18 -34 36 0ZM60 13V6\" stroke=\"#74c69d\"/></svg>", "BA": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M62 54V8h16v46M78 8h28v10H78\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M28 8q18 24 0 46M28 8v46M23 42a5 5 0 1 0 10 0a5 5 0 1 0 -10 0\" stroke=\"#74c69d\"/></svg>", "CE": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 50q8 -5 16 0t16 0t16 0t16 0t16 0t16 0M10 40q30 -22 55 0\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M80 42V8l20 32ZM70 43h35\" stroke=\"#74c69d\"/></svg>", "DF": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 45h80M54 45V6M66 45V6M54 25h12\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M22 45a16 14 0 0 1 32 0M66 31a16 10 0 0 0 32 0\" stroke=\"#74c69d\"/></svg>", "ES": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 54L50 20h20l38 34\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M50 20V10h20v10M46 10l14 -7l14 7\" stroke=\"#74c69d\"/></svg>", "GO": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 54h100M60 54q-6 -14 2 -28\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M41 20a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M59 18a11 11 0 1 0 22 0a11 11 0 1 0 -22 0M56 32a7 7 0 1 0 14 0a7 7 0 1 0 -14 0\" stroke=\"#74c69d\"/></svg>", "MA": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 40q25 -24 50 0M45 40q30 -30 67 0\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M20 49h30M62 53h40\" stroke=\"#74c69d\"/></svg>", "MT": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 54l8 -34h55l10 34M85 54l14 -18l12 18\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M48 20v34M54 20v34\" stroke=\"#74c69d\"/></svg>", "MS": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M54 40v14M66 40v14M10 54h100M51 32a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M66 26q10 -10 4 -18M70 8l22 5\" stroke=\"#74c69d\"/></svg>", "MG": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M32 54V14h14v40M74 54V14h14v40M46 54V30h28v24\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M30 14l9 -10l9 10M72 14l9 -10l9 10M46 30l14 -12l14 12\" stroke=\"#74c69d\"/></svg>", "PA": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M30 52V22h14v30M76 52V22h14v30M44 52V34h32v18\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M28 22l9 -16l9 16M74 22l9 -16l9 16M10 56q8 -5 16 0t16 0t16 0t16 0t16 0t16 0\" stroke=\"#74c69d\"/></svg>", "PB": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M50 54l5 -38h10l5 38M20 54h80\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M55 16V8h10v8M45 10l-20 -5M75 10l20 -5\" stroke=\"#74c69d\"/></svg>", "PR": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M60 56V14M10 56h100\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M35 20q25 18 50 0M44 10q16 12 32 0\" stroke=\"#74c69d\"/></svg>", "PE": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M60 30v26\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M30 30a30 24 0 0 1 60 0ZM60 6L45 30M60 6l15 24\" stroke=\"#74c69d\"/></svg>", "PI": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 54V24Q55 0 98 22V54H78Q88 26 62 27Q36 28 45 54Z\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M8 54h104\" stroke=\"#74c69d\"/></svg>", "RJ": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 54q18 -30 40 0M48 54Q58 6 76 12Q96 16 102 54\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M26 37L70 12M40 30h10v7h-10Z\" stroke=\"#74c69d\"/></svg>", "RN": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 56q8 -5 16 0t16 0t16 0t16 0t16 0t16 0M8 46Q45 8 105 46\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M62 30h26l-5 -9h-14ZM64 34a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M79 34a4 4 0 1 0 8 0a4 4 0 1 0 -8 0\" stroke=\"#74c69d\"/></svg>", "RO": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M30 44V26h38V14h22v30ZM35 49a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M53 49a5 5 0 1 0 10 0a5 5 0 1 0 -10 0M75 49a5 5 0 1 0 10 0a5 5 0 1 0 -10 0\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M36 26V14h9v12M46 8h14\" stroke=\"#74c69d\"/></svg>", "RR": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 54l20 -12l8 -24h48l8 24l18 12\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M18 14q8 -10 18 -2M80 12q10 -8 20 2\" stroke=\"#74c69d\"/></svg>", "RS": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M46 30q-6 24 14 24t14 -24ZM40 30h40\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M66 30l14 -24h8\" stroke=\"#74c69d\"/></svg>", "SC": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 44h104M36 56V8M84 56V8\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M8 44L36 8Q60 52 84 8L112 44\" stroke=\"#74c69d\"/></svg>", "SP": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 54h80M28 22h64v18H28Z\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M34 16v38M86 16v38M34 16h52\" stroke=\"#74c69d\"/></svg>", "SE": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 8h28l12 46M112 14H86L72 54\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M30 50h60l-8 6H38ZM60 50V30l14 18\" stroke=\"#74c69d\"/></svg>", "TO": "<svg viewBox=\"0 0 120 60\" fill=\"none\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M45 54L75 18l35 36M8 54h104\" stroke=\"#f1f5f3\"/><path class=\"ac\" d=\"M22 54q-2 -20 -10 -30M24 54V20M26 54q2 -20 10 -30\" stroke=\"#74c69d\"/></svg>"};
+const code=document.getElementById('banner-uf-code'),box=document.querySelector('.state-community-svg');
+const draw=()=>{const s=D[code.textContent.trim()];if(s)box.innerHTML=s.replace('<svg','<svg width="100%" height="100%"');};
+box.setAttribute('viewBox','0 0 120 60');
+new MutationObserver(draw).observe(code,{childList:true,characterData:true,subtree:true});draw();})();</script>
+<style>.state-community-svg .ac{animation:k-pl 2.5s ease-in-out infinite alternate}@media(prefers-reduced-motion:reduce){.state-community-svg .ac{animation:none}}</style>
+
+<script>(()=>{
+let x,t;
+const R=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
+const C=(a,b,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(a,b,r,0,7);x.fill()};
+const L=(pts,c,w=3,f)=>{x.beginPath();pts.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));if(f){x.fillStyle=c;x.fill()}else{x.strokeStyle=c;x.lineWidth=w;x.lineCap='round';x.stroke()}};
+const T=(s,a,b,c='#fff',z=10)=>{x.fillStyle=c;x.font='bold '+z+'px sans-serif';x.textAlign='center';x.fillText(s,a,b)};
+function sky(a,b,g){const k=x.createLinearGradient(0,0,0,92);k.addColorStop(0,a);k.addColorStop(1,b);R(0,0,320,92,k);R(0,92,320,18,g)}
+function man(a,skin,shirt,walk=0,wave=0,y=104){const s=Math.sin(t*7)*5*walk,b=Math.sin(t*3+a)*1.2;
+ L([[a-3,y-13],[a-4+s,y]],'#27496d',5);L([[a+3,y-13],[a+4-s,y]],'#27496d',5);
+ R(a-8,y-32+b,16,20,shirt);L([[a-8,y-29+b],[a-14-s/2,y-16]],skin,4);
+ L([[a+8,y-29+b],wave?[a+17,y-40+Math.sin(t*8)*4]:[a+14+s/2,y-16]],skin,4);
+ C(a,y-40+b,8,skin);x.fillStyle='#231a16';x.beginPath();x.arc(a,y-42+b,8,3.14,6.28);x.fill()}
+const cloud=(a,y)=>{a=(a+t*8)%380-30;C(a,y,8,'#fff');C(a+11,y-3,11,'#fff');C(a+23,y,8,'#fff')};
+const heart=(a,y,s)=>{C(a-s/2,y,s/1.7,'#ef476f');C(a+s/2,y,s/1.7,'#ef476f');L([[a-s,y+2],[a,y+s*1.4],[a+s,y+2]],'#ef476f',0,1)};
+const S={
+emg(){sky('#1d3557','#e76f51','#444');for(let i=0;i<8;i++)R(i*42,50-(i*17%23),34,60,'#22223b');R(0,92,320,18,'#444');
+ for(let i=0;i<9;i++)R((i*45-t*90%45),101,22,2,'#fff');const a=(t*55)%430-90;
+ R(a,60,68,30,'#fff');R(a+68,70,22,20,'#fff');R(a+72,73,13,9,'#90e0ef');R(a,77,90,5,'#d62828');T('SAMU 192',a+32,73,'#d62828');
+ const on=Math.floor(t*6)%2;R(a+30,54,14,6,on?'#ff1e1e':'#1e6bff');C(a+37,56,14,on?'rgba(255,30,30,.25)':'rgba(30,107,255,.25)');
+ [a+17,a+72].forEach(w=>{C(w,91,8,'#111');L([[w,91],[w+Math.cos(t*12)*6,91+Math.sin(t*12)*6]],'#ccc',2)})},
+ist(){sky('#ffe5ec','#ffc2d1','#c9a27e');R(200,26,105,66,'#fff');R(200,26,105,15,'#0077b6');T('UBS',252,37);R(238,60,28,32,'#90a4ae');
+ man(70,'#8d5524','#3a86ff',0,0);man(105,'#f1c27d','#8338ec',0,0);
+ for(let i=0;i<4;i++){const q=(t*.35+i/4)%1;x.globalAlpha=1-q;heart(88+Math.sin(q*9+i)*10,62-q*52,6);x.globalAlpha=1}
+ const s=1+Math.sin(t*3)*.08;x.save();x.translate(165,42);x.scale(s,s);L([[0,-22],[20,-13],[16,10],[0,23],[-16,10],[-20,-13]],'#2a9d8f',0,1);L([[-8,0],[-2,7],[10,-7]],'#fff',4);x.restore();man(290,'#c68642','#fff',0,1)},
+doe(){sky('#8d99ae','#cfe8ef','#8a7f6b');cloud(20,18);cloud(200,26);
+ for(let i=0;i<34;i++){const a=(i*53)%320,y=(i*29+t*120)%92;L([[a,y],[a-2,y+7]],'rgba(255,255,255,.7)',1)}
+ R(215,70,44,26,'#457b9d');x.strokeStyle='#e0fbfc';x.lineWidth=1;for(let i=0;i<2;i++){const q=(t+i/2)%1;x.beginPath();x.ellipse(237,71,q*22,q*4,0,0,7);x.stroke()}
+ man(85,'#5c3a21','#ffb703',0,1);const a=170+Math.sin(t*1.6)*45,y=45+Math.sin(t*3.7)*14,w=Math.sin(t*40)*4;
+ x.fillStyle='rgba(255,255,255,.8)';x.beginPath();x.ellipse(a-3,y-8,4,9+w,-.6,0,7);x.ellipse(a+6,y-8,4,9-w,.6,0,7);x.fill();
+ L([[a-9,y],[a+9,y+2]],'#111',5);L([[a-9,y],[a-19,y+3]],'#111',1);for(let i=0;i<3;i++){L([[a-4+i*5,y],[a-8+i*7,y+11]],'#111',1);C(a-1+i*4,y,1,'#fff')}},
+mor(){sky('#90dbf4','#ffe8c2','#74a57f');cloud(40,20);C(285,24,13,'#ffd23f');
+ [[25,'#f4a261'],[190,'#e76f94'],[255,'#90be6d']].forEach(([a,c],i)=>{R(a,52,50,40,c);L([[a-5,54],[a+25,30],[a+55,54]],'#8a4b32',0,1);R(a+20,70,11,22,'#5c4033');R(a+6,62,10,10,Math.sin(t*1.5+i*2)>0?'#ffe08a':'#2b3a4a')});
+ man(110,'#c68642','#009c3b',0,1);man(135,'#8d5524','#d62828');man(153,'#f1c27d','#ffd60a',0,0);
+ const y=36+Math.sin(t*2.5)*4;x.strokeStyle='#ffb703';x.lineWidth=4;x.beginPath();x.arc(130,y,7,0,7);x.stroke();L([[137,y],[160,y],[160,y+8]],'#ffb703',4);L([[151,y],[151,y+6]],'#ffb703',4)},
+inss(){sky('#ffcb77','#fff1d6','#80b918');C(40,30,15,'#ffd23f');R(248,45,10,47,'#7f5539');const s=Math.sin(t)*3;C(245+s,40,24,'#2d6a4f');C(268+s,48,16,'#40916c');
+ const a=40+(t*14)%150;man(a,'#8d5524','#8338ec',.5);C(a,57,8,'rgba(220,220,220,.8)');L([[a+14,88],[a+19,104]],'#5c4033',2);
+ R(200,70,30,30,'#bde0fe');R(196,66,38,6,'#457b9d');T('INSS',215,88,'#1d3557');
+ for(let i=0;i<4;i++){const q=(t*.6+i/4)%1,y=8+q*58;C(215,y,6,'#ffb703');T('$',215,y+3,'#7f5539',8)}},
+emp(){sky('#a9d6e5','#e8f6ff','#8d8d8d');cloud(100,18);for(let i=0;i<5;i++)R(120+i*24,80-i*12,26,12+i*12,'#457b9d');
+ R(250,8,54,24,'#fff');T('VAGA',277,24,'#d62828',12);const q=(t*.25)%1,i=Math.min(4,Math.floor(q*5));
+ man(132+q*115,'#5c3a21','#f4a261',1,q>.85,80-i*12-Math.abs(Math.sin(q*15.7))*7);
+ man(45,'#e0ac69','#2a9d8f',0,0);R(56,76,22,14,'#222');R(58,78,18,10,Math.floor(t*3)%2?'#90e0ef':'#caf0f8')},
+pas(){sky('#48cae4','#caf0f8','#555');cloud(0,20);cloud(170,34);
+ const a=(t*50)%420-50,y=30-Math.sin(a/130)*12;L([[a-70,y+2],[a-22,y]],'rgba(255,255,255,.8)',2);L([[a-20,y],[a+22,y]],'#fff',9);L([[a,y],[a-12,y+16]],'#009c3b',5);L([[a,y],[a-10,y-13]],'#009c3b',4);L([[a-18,y],[a-23,y-10]],'#ffd60a',4);
+ for(let i=0;i<9;i++)R((i*45-t*70%45),101,22,2,'#fff');const c=130+Math.sin(t)*25,b=Math.sin(t*14);
+ R(c,75+b,66,15,'#d62828');R(c+14,63+b,34,13,'#d62828');R(c+18,66+b,12,9,'#e8f6ff');R(c+33,66+b,12,9,'#e8f6ff');C(c+14,91,8,'#111');C(c+52,91,8,'#111');C(c+14,91,3,'#ccc');C(c+52,91,3,'#ccc');man(285,'#8d5524','#ffd60a',0,1)}
+};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const list=[...document.querySelectorAll('canvas[data-c]')];
+function frame(ms){list.forEach(c=>{const w=c.clientWidth,hh=c.clientHeight,r=c.getBoundingClientRect();if(!w||r.bottom<0||r.top>innerHeight)return;
+ const d=devicePixelRatio||1,W=Math.round(w*d),H=Math.round(hh*d);if(c.width!==W||c.height!==H){c.width=W;c.height=H}
+ x=c.getContext('2d');t=still?2:ms/1000;const k=Math.min(W/320,H/110);x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);
+ x.setTransform(k,0,0,k,(W-320*k)/2,(H-110*k)/2);x.save();x.beginPath();x.rect(0,0,320,110);x.clip();S[c.dataset.c]();x.restore()});
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame)})();</script>
+</body>
+</html>
